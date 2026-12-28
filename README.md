@@ -50,4 +50,8 @@
 - `tools/workflow.html` は vis-network を内蔵しています（`LICENSE-vis-network.txt`）
 - 見出しの英字に Jost を内蔵しています（`LICENSE-jost.txt`）
 
+## ライセンス
+
+MIT License（`LICENSE`）。同梱しているものは、それぞれのライセンスに従います。
+
 © 2026 AA WAVE合同会社
