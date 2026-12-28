@@ -1,0 +1,362 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src data: blob: https://*.google-analytics.com https://*.googletagmanager.com; font-src data:; connect-src https://tools.aawave.co.jp/api/feedback https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'"><script src="/assets/js/analytics.js" defer></script><script src="/assets/js/feedback-box.js" defer></script><title>公用文の表記点検｜AA WAVE</title><meta name="description" content="通知文や案内文の原稿を貼ると、「公用文における漢字使用等について」と「公用文作成の考え方」の決まりに合わない書き方に印を付け、行番号つきで直し方を一覧にします。"><meta property="og:type" content="website"><meta property="og:site_name" content="AA WAVE ツール集"><meta property="og:title" content="公用文の表記点検｜AA WAVE"><meta property="og:description" content="通知文や案内文の原稿を貼ると、「公用文における漢字使用等について」と「公用文作成の考え方」の決まりに合わない書き方に印を付け、行番号つきで直し方を一覧にします。"><meta property="og:url" content="https://tools.aawave.co.jp/tools/kouyoubun-check.html"><meta property="og:image" content="https://tools.aawave.co.jp/assets/images/ogp/kouyoubun-check.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#122e29"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2222%22%20fill%3D%22%23122e29%22%2F%3E%3Cg%20transform%3D%22translate%2815%2010%29%20scale%280.75%29%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%2213%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M22%2084%20L98%2084%20M44%20104%20L76%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style>
+:root{--ink:#122e29;--muted:#4f5e5a;--line:#d8e4e0;--bg:#f4f7f6;--accent:#7dafa2;color-scheme:light}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}a{color:#1f7a66;text-underline-offset:4px}button,input,textarea,select{font:inherit}button,.button{border:1px solid #b5c9c3;border-radius:4px;padding:9px 17px;background:white;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}button:hover,.button:hover{background:#e8f0ed}button.primary,.button.primary{background:var(--ink);border-color:var(--ink);color:white}button:disabled{opacity:.45;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1f7a66;outline-offset:3px}header{background:white;border-bottom:1px solid var(--line)}nav{max-width:1180px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{color:var(--ink);font:800 23px/1.5 Arial,sans-serif;text-decoration:none}.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}main{max-width:1180px;padding:30px 24px 50px;margin:auto}h1{font-size:30px;line-height:1.45;margin:0 0 12px}h2{font-size:21px;margin:0 0 16px}h3{font-size:18px}p{margin:0 0 16px}.lead{color:var(--muted)}.notice{background:#eef4f2;border:1px solid #c9dad4;border-left:4px solid #1f7a66;padding:12px 17px;font-size:14px;margin:22px 0}.notice p:last-child{margin:0}.panel{background:white;border:1px solid var(--line);border-radius:5px;padding:25px;margin:22px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.two>*{min-width:0}label{display:block;font-weight:600;margin-bottom:7px}input[type=text],input[type=date],input[type=month],textarea,select{max-width:100%;border:1px solid #9fb3ad;border-radius:4px;background:white;color:var(--ink);padding:9px 11px}textarea{width:100%;min-height:220px;resize:vertical;line-height:1.7}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}.check{font-size:14px;font-weight:400;margin:0;display:flex;align-items:center;gap:8px}.small{font-size:14px;color:var(--muted)}.status{font-size:14px;min-height:25px;color:#1f6b55}.error{color:#9a3b20}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;table-layout:fixed;background:white}th,td{border:1px solid var(--line);padding:13px;vertical-align:top;text-align:left;overflow-wrap:anywhere}th{background:#eaf1ee;font-weight:600}footer{max-width:1180px;margin:auto;padding:20px 24px 35px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer details{margin-bottom:16px}summary{cursor:pointer;font-weight:600}details p{margin-top:12px}code{overflow-wrap:anywhere}.offline .online-only{display:none!important}[hidden]{display:none!important}@media(max-width:700px){nav{padding:14px 18px}.navlinks{gap:12px}main{padding:24px 16px 35px}h1{font-size:25px}.two{grid-template-columns:1fr;gap:16px}.panel{padding:18px}.notice{padding:11px 13px}th,td{padding:9px}.actions{gap:9px}button,.button{padding:9px 13px}footer{padding-inline:16px}}@media print{header,footer,.notice,.actions,.no-print{display:none!important}body{background:white}main{max-width:none;padding:0}.panel{padding:0;border:0}th,td{border:1px solid #888}.scroll{overflow:visible}}
+.tl{--fg:#122e29;--sub:#4f5e5a;--panel:#fff;--line:#d8e4e0;--bg:#f4f7f6;--accent:#1f7a66;--accent-fg:#fff;--code:#f4f7f6;--fix:#b3261e;--chk:#8a5a00;--mark:#fde7c2;}
+.tl .wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:800px){.tl .wrap{grid-template-columns:minmax(0,1fr)}}
+.tl section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.tl h2{font-size:16px;margin:0}
+.tl textarea{font:inherit;width:100%;min-height:260px;border:1px solid var(--line);border-radius:6px;background:var(--code);color:var(--fg);padding:8px;resize:vertical}
+.tl .btns{display:flex;gap:8px;flex-wrap:wrap}
+.tl #view{white-space:pre-wrap;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--bg);min-height:80px}
+.tl mark{background:var(--mark);color:inherit;border-bottom:2px solid var(--fix);padding:0 1px}
+.tl mark.chk{border-bottom-color:var(--chk)}
+.tl .sum{font-weight:700}
+.tl ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tl li{border-left:4px solid var(--fix);padding:4px 10px;background:var(--bg);border-radius:0 6px 6px 0}
+.tl li.chk{border-left-color:var(--chk)}
+.tl .to{font-weight:700}
+.tl .why{color:var(--sub);font-size:13px}
+.tl .mode{display:flex;flex-direction:column;gap:4px;font-size:14px}.tl .mode select{max-width:100%}
+.tl .in,.tl .wrap{max-width:none;margin:0}.tl label{font-weight:400}.tl .file{border:1px solid #b5c9c3;border-radius:4px;padding:9px 17px;background:#fff;color:var(--ink);cursor:pointer;position:relative;display:inline-flex;align-items:center}.tl .file:hover{background:#e8f0ed}.tl .file:focus-within{outline:3px solid #1f7a66;outline-offset:3px}
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}.brand img{display:block;height:34px;width:auto}.brand-sub{font:500 13px/1 "Jost","Noto Sans JP",sans-serif;letter-spacing:.18em;color:#1f7a66;border-left:1px solid #d8e4e0;padding-left:12px}header{border-bottom:1px solid #d8e4e0}button.primary,.button.primary{background:#122e29;border-color:#122e29}button.primary:hover,.button.primary:hover{background:#1f7a66;border-color:#1f7a66;color:#fff}h1,h2,h3{color:#122e29}@media(max-width:700px){.brand-sub{font-size:12px;padding-left:10px}}
+
+/* 左に原稿、右に法令体裁の紙面。紙面は明朝、操作部分はゴシック */
+.jt{
+  --bg:#eef0f2; --panel:#ffffff; --paper:#ffffff; --ink:#1b1d21; --muted:#5d6570;
+  --line:#d3d8de; --accent:#122e29; --accent-ink:#ffffff; --warn-bg:#fff4e0; --warn-ink:#7a4b00; --ok-ink:#1d6b3a;
+  --mincho:"Noto Serif JP","Yu Mincho","YuMincho","Hiragino Mincho ProN","MS PMincho",serif;
+  --gothic:"Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+}
+.wrap{margin:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .label{font-size:13px;font-weight:700;margin-right:auto}
+.jt button,.jt select{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+.jt button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.jt button:focus-visible,.jt select:focus-visible,.jt textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.jt textarea{width:100%;min-height:62vh;resize:vertical;font-family:ui-monospace,"Osaka-Mono","MS Gothic",monospace;font-size:13px;line-height:1.7;
+  border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--bg);color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.hint code{font-size:12px;background:var(--bg);padding:0 4px;border-radius:3px}
+.check{font-size:13px;line-height:1.7;border-radius:6px;padding:8px 12px}
+.check.ok{color:var(--ok-ink);border:1px solid var(--line)}
+.check.ng{background:var(--warn-bg);color:var(--warn-ink)}
+.check ul{margin:4px 0 0;padding-left:1.2em}
+.counts{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* 紙面 */
+.paperbox{overflow-x:auto}
+#out{background:var(--paper);color:var(--ink);font-family:var(--mincho);font-size:15.5px;line-height:1.9;
+  padding:36px 40px;border:1px solid var(--line);border-radius:4px;min-height:62vh;max-width:46em}
+@media (max-width:520px){#out{padding:20px 16px;font-size:15px}}
+#out p{margin:0}
+#out .title{font-weight:700;font-size:1.08em}
+#out .num{margin-bottom:1.2em}
+#out .toc-h{margin-top:.6em}
+#out .toc{padding-left:1em}
+#out .ch{font-weight:700;padding-left:3em;margin:1.4em 0 .5em}
+#out .ch.sec{padding-left:4em}#out .ch.sub{padding-left:5em}
+#out .sup{font-weight:700;padding-left:3em;margin:1.6em 0 .5em}
+#out .cap{padding-left:1em;margin-top:.9em}
+#out .art,#out .para{padding-left:1em;text-indent:-1em}
+#out .item{padding-left:2em;text-indent:-1em}
+#out .sub1{padding-left:3em;text-indent:-1em}
+#out .sub2{padding-left:4em;text-indent:-1em}
+#out .plain{text-indent:1em}
+#out .tbl{overflow-x:auto;margin:.5em 0 .9em}
+#out table{border-collapse:collapse;font-size:.92em;line-height:1.6;width:100%}
+#out .f-p,#out .f-l{white-space:pre-wrap}
+#out th,#out td{border:1px solid var(--ink);padding:.35em .7em;vertical-align:top;text-align:left}
+#out th{font-weight:400;text-align:center}
+#out td,#out th{min-width:4.5em}
+#out .nw{white-space:nowrap}
+#out td:empty{height:2.6em;min-width:6em}
+#out .tbl.form table{width:100%}
+#out .tbl.form td:empty{height:5em}
+#out .tbl.form td:first-child{white-space:nowrap;width:1%}
+#out .f-rb+.f-p{margin-top:1em}
+#out .att{margin-top:1.8em;margin-bottom:.4em}
+#out .f-title{text-align:center;font-size:1.15em;letter-spacing:.15em;margin:1em 0}
+#out .f-r{text-align:right}
+#out .f-l{margin:.6em 0}
+#out .f-rb{padding-left:50%}
+#out .f-c{text-align:center;margin:.6em 0}
+#out b{font-weight:700}
+#mdout{min-height:12em}
+#out .empty{color:var(--muted);font-family:var(--gothic);font-size:14px}
+@media print{
+  main>h1,main>.lead,.left,.pane>.bar,.check,.counts,.hint{display:none!important}
+  .wrap{display:block}.pane{border:0;padding:0;background:#fff}
+  #out{border:0;padding:0;max-width:none;color:#000;background:#fff;font-size:10.5pt}
+  @page{size:A4;margin:20mm}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.jt label{display:inline;font-weight:400;margin:0}
+#out table{table-layout:auto;background:transparent}
+#out th{background:transparent}
+#out th,#out td{overflow-wrap:normal}
+</style><style id="dads">/* DADS（デジタル庁デザインシステム）の寸法と色に合わせる上書き。キーカラーはAA WAVEの緑 */
+:root{--ink:#1a1a1a;--muted:#666;--line:#e6e6e6;--bg:#fff;--accent:#1f7a66;
+  --key:#1f7a66;--key-hover:#16614f;--key-active:#122e29;--key-50:#eef6f3;
+  --gray-100:#e6e6e6;--gray-420:#949494;--gray-536:#767676;--gray-600:#666;--gray-800:#333;--gray-900:#1a1a1a;
+  --focus:#ffd43d}
+body{background:#fff;color:var(--gray-800);line-height:1.7;letter-spacing:.02em}
+a{color:var(--key);text-underline-offset:3px}a:hover{color:var(--key-active);text-decoration-thickness:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:4px solid #000;outline-offset:2px;box-shadow:0 0 0 2px var(--focus);border-radius:4px}
+header{background:#fff;border-bottom:1px solid var(--gray-100)}
+.brand{color:var(--key-active)}.brand-sub{color:var(--key);border-left-color:var(--gray-100)}
+main{padding-top:40px}
+h1{font-size:32px;line-height:1.5;font-weight:700;color:var(--gray-900);letter-spacing:.01em;margin:0 0 8px}
+h2{font-size:20px;line-height:1.5;font-weight:700;color:var(--gray-900)}
+h3{font-size:16px;line-height:1.5;font-weight:700;color:var(--gray-900)}
+.lead{color:var(--gray-800);font-size:17px}
+.notice{background:none;border:0;padding:0;font-size:14px;color:var(--gray-600);margin:0 0 40px}
+.notice strong,.notice b{color:var(--gray-800)}
+.panel{background:none;border:0;border-top:1px solid var(--gray-420);border-radius:0;padding:32px 0 40px;margin:0;box-shadow:none}
+button,.button{font-weight:700;font-size:16px;line-height:1;letter-spacing:.02em;min-height:48px;padding:8px 16px;border-radius:8px;border:1px solid currentcolor;background:#fff;color:var(--key);text-underline-offset:3px}
+button:hover,.button:hover{background:var(--key-50);color:var(--key-hover);text-decoration:underline}
+button.primary,.button.primary{border:4px double transparent;background:var(--key);color:#fff}
+button.primary:hover,.button.primary:hover{background:var(--key-hover);border-color:transparent;color:#fff}
+button.primary:active,.button.primary:active{background:var(--key-active)}
+button:disabled,button:disabled:hover{opacity:1;background:#fff;color:#b3b3b3;border-color:#b3b3b3;text-decoration:none;cursor:not-allowed}
+button.primary:disabled{background:#b3b3b3;color:#fff}
+label{font-weight:700;color:var(--gray-800)}
+input[type=text],input[type=date],input[type=month],input[type=number],input[type=search],input[type=email],input[type=url],input[type=time],textarea,select{border:1px solid var(--gray-600);border-radius:8px;background:#fff;color:var(--gray-900);font-size:16px;padding:8px 12px;min-height:40px}
+textarea{padding:12px 16px}
+input:hover,textarea:hover,select:hover{border-color:#000}
+input[type=checkbox],input[type=radio]{accent-color:var(--key);width:20px;height:20px}
+.small{color:var(--gray-600)}
+.status{color:#197a4b}.error{color:#ce0000}
+table{background:#fff}
+th,td{border:0;border-bottom:1px solid var(--gray-420);padding:12px 16px}
+thead th,th{background:var(--gray-100);color:var(--gray-900);font-weight:700}
+tbody th{background:none}
+summary{color:var(--key);font-weight:400;text-decoration:underline;text-underline-offset:3px;width:fit-content}
+footer{border-top:1px solid var(--gray-100);color:var(--gray-600)}
+footer summary{font-size:14px}
+code{background:#f2f2f2;border-radius:4px;padding:0 4px}
+.group{border-bottom:1px solid var(--gray-420);font-size:20px}
+.shot{border-color:var(--gray-100);border-radius:8px;overflow:hidden}
+.tool h3{font-size:20px}.tool h3 a{color:var(--gray-900)}.tool .note{color:var(--gray-600)}
+@media(max-width:700px){main{padding-top:24px}h1{font-size:26px}.panel{padding:24px 0 32px}button,.button{padding:8px 16px}th,td{padding:8px 12px}}
+@media print{.panel{border:0;padding:0}th,td{border:1px solid #888}thead th{background:#eee}}.tl section{background:none;border:0;border-top:1px solid #949494;border-radius:0;box-shadow:none;padding:24px 0 0}.tl #view{background:#fff;border:1px solid #949494;border-radius:8px}li.fix{background:none;border:0;border-bottom:1px solid #e6e6e6;border-radius:0;padding:12px 0 12px 20px;position:relative}li.fix::before{content:"";position:absolute;left:0;top:1.15em;width:12px;height:12px;border-radius:2px;background:#ce0000}li.chk{background:none;border:0;border-bottom:1px solid #e6e6e6;border-radius:0;padding:12px 0 12px 20px;position:relative}li.chk::before{content:"";position:absolute;left:0;top:1.15em;width:12px;height:12px;border-radius:2px;background:#b78f00}</style><body><header><nav><a class="brand online-only" href="../index.html"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20434%20120%22%20width%3D%22434%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%231f7a66%22%2F%3E%3Cpath%20d%3D%22M8%2064%20L112%2064%22%20stroke%3D%22%23122e29%22%2F%3E%3Cpath%20d%3D%22M22%2078%20L98%2078%20M36%2091%20L84%2091%20M50%20104%20L70%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28140%2018%29%20scale%280.46%29%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cap1%22%3E%3Crect%20x%3D%22-20%22%20y%3D%220%22%20width%3D%22658%22%20height%3D%22100%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23cap1%29%22%3E%3Cpath%20d%3D%22M-4%20110%20L38%200%20L80%20110%20M13%2066%20L63%2066%20M94%20110%20L136%200%20L178%20110%20M111%2066%20L161%2066%20M235%20-10%20L268%20100%20L298%200%20L328%20100%20L361%20-10%20M370%20110%20L412%200%20L454%20110%20M387%2066%20L437%2066%20M463%20-10%20L504%20100%20L545%20-10%20M618%200%20H566%20V100%20H618%20M566%2050%20H612%22%20fill%3D%22none%22%20stroke%3D%22%23122e29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22miter%22%20stroke-miterlimit%3D%2220%22%20stroke-linecap%3D%22butt%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="AA WAVE" width="122" height="34"><span class="brand-sub">TOOLS</span></a><span class="brand offline-only" hidden><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20434%20120%22%20width%3D%22434%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%231f7a66%22%2F%3E%3Cpath%20d%3D%22M8%2064%20L112%2064%22%20stroke%3D%22%23122e29%22%2F%3E%3Cpath%20d%3D%22M22%2078%20L98%2078%20M36%2091%20L84%2091%20M50%20104%20L70%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28140%2018%29%20scale%280.46%29%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cap1%22%3E%3Crect%20x%3D%22-20%22%20y%3D%220%22%20width%3D%22658%22%20height%3D%22100%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23cap1%29%22%3E%3Cpath%20d%3D%22M-4%20110%20L38%200%20L80%20110%20M13%2066%20L63%2066%20M94%20110%20L136%200%20L178%20110%20M111%2066%20L161%2066%20M235%20-10%20L268%20100%20L298%200%20L328%20100%20L361%20-10%20M370%20110%20L412%200%20L454%20110%20M387%2066%20L437%2066%20M463%20-10%20L504%20100%20L545%20-10%20M618%200%20H566%20V100%20H618%20M566%2050%20H612%22%20fill%3D%22none%22%20stroke%3D%22%23122e29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22miter%22%20stroke-miterlimit%3D%2220%22%20stroke-linecap%3D%22butt%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="AA WAVE" width="122" height="34"><span class="brand-sub">TOOLS</span></span><div class="navlinks"><a class="online-only" href="../index.html">ツール一覧</a><a href="./kouyoubun-check.html" download="kouyoubun-check.html">HTMLをダウンロード</a><a class="online-only" href="../terms.html">利用上の注意</a><a href="https://tools.aawave.co.jp/feedback.html?tool=kouyoubun-check" target="_blank" rel="noopener">改善のご要望</a></div></nav></header><main><h1>公用文の表記点検</h1><p class="lead">通知文や案内文の原稿を貼ると、国の府省庁向けの基準である「公用文における漢字使用等について」（平成22年内閣訓令第1号）と、それを解説した文化審議会の「公用文作成の考え方」（令和4年1月7日建議）の決まりのうち、機械で見つけやすいものに印を付け、行番号つきで直し方を一覧にします。「直す」は基準の原則に合わない箇所、「確認」は意味や文書の種類によっては今のままで正しい箇所です。</p><div class="notice"><p><strong>試用・参考用です。機密情報・個人情報は入力しないでください。</strong><br>貼った原稿は端末内で点検し、外部への送信やブラウザへの保存はしません。所属団体に独自の文書の手引がある場合は、そちらを優先してください。文書の種類で「広報・案内など」を選ぶと、「公用文作成の考え方」が広報などで仮名で書いてもよいとしている書き方（「および」「ご案内」など）には印を付けません。</p></div><div class="tl">
+<div class="wrap">
+  <section aria-label="原稿">
+    <h2>原稿</h2>
+    <textarea id="src" aria-label="点検する原稿"></textarea>
+    <label class="mode">文書の種類<select id="mode"><option value="t">告示・通知・議事録など（例：文書番号を付けて出す通知、報道発表）</option><option value="k">広報・案内など（例：広報誌、ホームページのお知らせ、チラシ、Q&amp;A）</option></select></label>
+    <div class="btns"><button class="primary" id="run">点検する</button><button id="sample">見本の原稿に戻す</button><button id="clear">空にする</button></div>
+    <h2>印を付けた原稿</h2>
+    <div id="view" aria-live="polite"></div>
+  </section>
+  <section aria-label="点検結果">
+    <h2>点検結果</h2>
+    <div class="sum" id="sum"></div>
+    <ul id="list"></ul>
+  </section>
+</div>
+</div><footer><details><summary>利用上の注意・免責事項</summary><p>このツールは、技術の活用例を試すための参考用ツールです。機密情報、個人情報、業務上公開できない情報は入力しないでください。結果の正確性・完全性・最新性や、特定業務への適合性は保証しません。正式な資料の作成や判断に使う場合は、原資料と照合してください。</p><p>利用者の端末・ブラウザ・拡張機能・保存ファイルの管理は利用者自身で行ってください。ダウンロードして使う場合も、所属組織の情報管理ルールに従ってください。法令上責任を制限できない場合を除き、本ツールの利用によって生じた損害について、提供者は責任を負いません。</p></details><span>© 2026 AA WAVE合同会社</span></footer><script>if(location.protocol==='file:'){document.documentElement.classList.add('offline');document.querySelector('.offline-only').hidden=false;}</script>
+<script>
+(function(){
+  // 見つける語（文字列か正規表現）、直し方、種類（fix=直す／chk=確認）、決まり、使う文書の種類（省略＝両方、t＝告示・通知等と記録・公開資料等だけ、k＝解説・広報等だけ）
+  var K='公用文作成の考え方',KR='訓令';
+  var R=[
+    // ---- 公用文における漢字使用等について（平成22年内閣訓令第1号） ----
+    ['および','及び','fix','接続詞は原則として仮名で書くが、「及び・並びに・又は・若しくは」の4語は漢字で書く（訓令1(2)オ）','t'],
+    ['ならびに','並びに','fix','同上','t'],
+    ['または','又は','fix','同上','t'],
+    ['もしくは','若しくは','fix','同上','t'],
+    ['尚、','なお、','fix','接続詞は原則として仮名で書く（訓令1(2)オ。例：おって・かつ・したがって・ただし・ついては・ところが・ところで・また・ゆえに）'],
+    ['但し','ただし','fix','接続詞は原則として仮名で書く（訓令1(2)オ）'],
+    ['従って','したがって','chk','接続詞なら仮名（訓令1(2)オ）。「規則に従って」のような動詞なら漢字のまま'],
+    ['且つ','かつ','fix','接続詞は原則として仮名で書く（訓令1(2)オ）'],
+    ['追って','おって','chk','接続詞なら仮名（訓令1(2)オ）。「追って連絡する」のような動詞の使い方なら漢字のまま'],
+    [/(?<![一-龠])所が/g,'ところが','chk','接続詞は原則として仮名で書く（訓令1(2)オ）。「事務所が」のような名詞なら漢字のまま'],
+    ['すでに','既に','fix','副詞は原則として漢字で書く（訓令1(2)イ。例：必ず・既に・直ちに・再び・全く・更に・特に・例えば・極めて・常に・恐らく）','t'],
+    ['ただちに','直ちに','fix','同上','t'],
+    ['ふたたび','再び','fix','副詞は原則として漢字で書く（訓令1(2)イ。例：必ず・既に・直ちに・再び・全く・更に・特に・例えば・極めて・常に・恐らく）','t'],
+    ['まったく','全く','fix','同上','t'],
+    ['かならず','必ず','fix','同上','t'],
+    ['たとえば','例えば','fix','同上','t'],
+    ['さらに','更に','chk','副詞なら漢字で書く（訓令1(2)イ）。接続詞の「さらに」は仮名のまま（公用文作成の考え方 解説Ⅰ-1(3)イ）'],
+    ['とくに','特に','fix','副詞は原則として漢字で書く（訓令1(2)イ）','t'],
+    ['きわめて','極めて','fix','同上','t'],
+    ['つねに','常に','fix','同上','t'],
+    ['おそらく','恐らく','fix','同上','t'],
+    ['はじめて','初めて','chk','副詞の「初めて」は漢字で書く（訓令1(2)イ）。動詞の「始めて」と書き分ける'],
+    ['可成','かなり','fix','副詞のうち「かなり・ふと・やはり・よほど」は原則として仮名で書く（訓令1(2)イただし書）'],
+    ['矢張り','やはり','fix','同上'],
+    ['余程','よほど','fix','同上'],
+    ['下さい','ください','fix','「…てください」のように用いるときは仮名で書く（訓令1(2)キ）。物をもらう意味の「下さる」なら漢字のまま'],
+    ['頂く','いただく','chk','「…ていただく」のように用いるときは仮名で書く（訓令1(2)キ）。物をもらう意味なら漢字のまま'],
+    ['頂き','いただき','chk','同上'],
+    ['出来る','できる','fix','「利用ができる」のように用いるときは仮名で書く（訓令1(2)キ）'],
+    ['出来ます','できます','fix','同上'],
+    ['出来ない','できない','fix','同上'],
+    ['有る','ある','fix','「問題がある」のように用いるときは仮名で書く（訓令1(2)キ）'],
+    ['居る','いる','fix','「関係者がいる」のように用いるときは仮名で書く（訓令1(2)キ）'],
+    [/する事(?![一-龠])/g,'すること','fix','「許可しないことがある」のように用いるときは仮名で書く（訓令1(2)キ）'],
+    [/した事(?![一-龠])/g,'したこと','fix','同上'],
+    [/ない事(?![一-龠])/g,'ないこと','fix','同上'],
+    ['の時は','のときは','chk','「事故のときは」のように用いるときは仮名で書く（訓令1(2)キ）。時刻・時期の意味なら漢字のまま'],
+    ['る時は','るときは','chk','同上'],
+    ['た時は','たときは','chk','同上'],
+    [/の所(?![一-龠])/g,'のところ','chk','「現在のところ」のように用いるときは仮名で書く（訓令1(2)キ）。場所の意味なら漢字のまま'],
+    ['通り、','とおり、','chk','「次のとおり」のように用いるときは仮名で書く（訓令1(2)キ）。道の意味なら漢字のまま'],
+    ['通りです','とおりです','fix','同上'],
+    ['通りである','とおりである','fix','同上'],
+    ['寄付','寄附','chk','常用漢字表は「附」の語例に「寄附」を挙げ、法令も「寄附」と書く。所属団体の決まりを確かめる'],
+    ['ご案内','御案内','chk','漢字で書く語に付く接頭語「御」は、原則として漢字で書く（訓令1(2)ウ）。解説・広報等では「ご」と仮名で書くこともできる（公用文作成の考え方 解説Ⅰ-1(3)オ）','t'],
+    ['ご指導','御指導','chk','同上','t'],
+    ['ご協力','御協力','chk','同上','t'],
+    ['ご確認','御確認','chk','同上','t'],
+
+    // ---- 公用文作成の考え方（令和4年1月7日 文化審議会建議）と解説 ----
+    // 解説・広報等で使わないようにする法令用語
+    ['並びに','言い換え（例：「AとB、CとDの全て」）','chk','広報等では、特に「並びに」は使わないようにし、言い換えるなどの工夫をする（'+K+' 解説Ⅱ-1）','k'],
+    ['若しくは','言い換え（例：「AかBのどちらか」）','chk','広報等では、特に「若しくは」は使わないようにし、言い換えるなどの工夫をする（'+K+' 解説Ⅱ-1）','k'],
+    // 常用漢字表にない漢字・音訓（解説Ⅰ-1(2)の例）
+    ['敢えて','あえて','fix','常用漢字表にない字・音訓の語は、訓による語なら平仮名で書く（'+K+' Ⅰ-1、解説Ⅰ-1(2)ア）'],
+    ['予め','あらかじめ','fix','同上'],['或いは','あるいは','fix','同上'],['未だ','いまだ','fix','同上'],
+    ['概ね','おおむね','fix','同上'],['自ずから','おのずから','fix','同上'],['宜しく','よろしく','fix','同上'],
+    ['則る','のっとる','fix','同上'],['則り','のっとり','fix','同上'],['捗る','はかどる','fix','同上'],['以て','もって','fix','同上'],
+    ['斡旋','あっせん','fix','常用漢字表にない字を含む語は、漢字を用いないで意味の通るものは平仮名で書く（'+K+' 解説Ⅰ-1(2)ア）'],
+    ['杜撰','ずさん','fix','同上'],['咄嗟','とっさ','fix','同上'],['颯爽','さっそう','fix','同上'],['億劫','おっくう','fix','同上'],
+    ['活かす','生かす','fix','常用漢字表の同じ訓を持つ漢字で書く（'+K+' 解説Ⅰ-1(2)イ）'],['活かし','生かし','fix','同上'],
+    ['解る','分かる','fix','同上'],['判る','分かる','chk','同上'],
+    ['想い','思い','fix','同上'],['手許','手元','fix','同上'],['拓く','開く','chk','同上（「未来を拓く」のように振り仮名を付けて使う例もある）'],
+    ['恰好','格好','fix','常用漢字表の同じ音を持ち、意味の通じる漢字で書く（'+K+' 解説Ⅰ-1(2)イ）'],
+    ['義捐金','義援金','fix','同上'],['車輛','車両','fix','同上'],['煽動','扇動','fix','同上'],['編輯','編集','fix','同上'],['醵出','拠出','fix','同上'],
+    ['隘路','支障、困難','chk','常用漢字表にある漢字を使った言葉で言い換える（'+K+' 解説Ⅰ-1(2)ウ）'],
+    ['軋轢','摩擦','chk','同上'],['竣工','落成、完工','chk','同上'],['捺印','押印','chk','同上'],['誹謗','中傷、悪口','chk','同上'],
+    ['逼迫','切迫、ひっ迫','chk','同上'],['罹災','被災','chk','同上。「罹災証明書」のように言い換えられない語は、説明を付けて使う（'+K+' Ⅱ-2イ）'],
+    ['安堵','安心、ほっとする','chk','同じ意味の分かりやすい言い方で言い換える（'+K+' 解説Ⅰ-1(2)ウ）'],
+    ['脆弱','弱い、もろい','chk','同上'],['漏洩','漏らす、漏れる、漏えい','chk','同上'],['誤謬','誤り','chk','同上'],['狭隘','狭い','chk','同上'],
+    ['改竄','改ざん（または振り仮名）','chk','表にない漢字だけを仮名書きにするか、振り仮名を付ける（'+K+' 解説Ⅰ-1(2)エ）'],
+    ['招聘','招へい（または振り仮名）','chk','同上'],['牽引','けん引（または振り仮名）','chk','同上'],
+    // 常用漢字表に漢字があっても仮名で書くもの（解説Ⅰ-1(3)）
+    [/て行[かきくけこ]/g,'ていく','chk','補助的な用法の「…ていく」は仮名で書く（'+K+' 解説Ⅰ-1(3)ア）。「街へ行く」のような実際の動作なら漢字のまま'],
+    [/て来[たてるまな]/g,'てくる','chk','補助的な用法の「…てくる」は仮名で書く（'+K+' 解説Ⅰ-1(3)ア）。「東から来る」のような実際の動作なら漢字のまま'],
+    [/て見[るたてま]/g,'てみる','chk','補助的な用法の「…てみる」は仮名で書く（'+K+' 解説Ⅰ-1(3)ア）。「しっかり見る」なら漢字のまま'],
+    ['て欲しい','てほしい','fix','補助的な用法の「…てほしい」は仮名で書く（'+K+' 解説Ⅰ-1(3)ア）'],
+    ['て良い','てよい','chk','補助的な用法の「…てよい」は仮名で書く（'+K+' 解説Ⅰ-1(3)ア）。「良い・悪い」の意味なら漢字のまま'],
+    ['色々','いろいろ','fix','副詞のうち「いろいろ・たくさん・ちょうど」などは仮名で書く（'+K+' 解説Ⅰ-1(3)ウ）'],
+    ['沢山','たくさん','fix','同上'],['丁度','ちょうど','fix','同上'],
+    ['流石','さすが','fix','当て字や熟字訓（常用漢字表の付表にない語）は仮名で書く（'+K+' 解説Ⅰ-1(3)ア）'],
+    ['素晴らしい','すばらしい','fix','同上'],['煙草','たばこ','fix','同上'],['滅多','めった','fix','同上'],['普段','ふだん','fix','同上'],
+    ['虞','おそれ','fix','常用漢字表にあっても法令に倣い仮名で書く（'+K+' 解説Ⅰ-1(3)エ）'],
+    ['因る','よる','chk','同上'],
+    // 送り仮名（解説Ⅰ-2イ：活用のない複合の語186語は送り仮名を省く。解説・広報等では省かずに書くこともできる）
+    [/手続き(?![一-龠])/g,'手続','chk','公用文では、活用のない複合の語186語は送り仮名を省く（'+K+' 解説Ⅰ-2イ）。動詞として使っているなら今のまま','t'],
+    [/取り扱い(?![一-龠])/g,'取扱い','chk','同上','t'],[/問い合わせ(?![一-龠])/g,'問合せ','chk','同上','t'],[/打ち合わせ(?![一-龠])/g,'打合せ','chk','同上','t'],
+    [/申し込み(?![一-龠])/g,'申込み','chk','同上','t'],[/見積もり(?![一-龠])/g,'見積り','chk','同上','t'],[/締め切り(?![一-龠])/g,'締切り','chk','同上','t'],
+    [/引き継ぎ(?![一-龠])/g,'引継ぎ','chk','同上','t'],[/取り消し(?![一-龠])/g,'取消し','chk','同上','t'],[/立ち入り(?![一-龠])/g,'立入り','chk','同上','t'],
+    [/割り当て(?![一-龠])/g,'割当て','chk','同上','t'],[/売り上げ(?![一-龠])/g,'売上げ','chk','同上','t'],[/貸し出し(?![一-龠])/g,'貸出し','chk','同上','t'],
+    [/届け出(?![一-龠])/g,'届出','chk','同上（「届け出る」「届け出て」のような動詞なら今のまま）','t'],
+    // 外来語の表記（Ⅰ-3）
+    [/ヴ[ァィゥェォ]?/g,'バ行（バ・ビ・ブ・ベ・ボ）','chk','原則として「バビブベボ」を用い、「ヴ」をむやみに使用することは慎む（'+K+' 解説Ⅰ-3ウ）'],
+    [/(コンピュータ|サーバ|ユーザ|プリンタ|フォルダ|ブラウザ|エレベータ|スキャナ|パラメータ|マネージャ|コントローラ|メンバ|オペレータ|ヘッダ|フッタ)(?![ーァ-ヶ])/g,'語末に「ー」','chk','英語の語末の -er、-or、-ar などに当たるものは、長音符号を用いて書くのが原則（'+K+' 解説Ⅰ-3エ）。法令名・固有名詞・所属団体の用語集で決まった書き方があれば、それに従う'],
+    [/(セキュリティ|コミュニティ|アクセシビリティ|プロパティ|ユーティリティ|カテゴリ|メモリ|ディレクトリ|ライブラリ|ファクトリ|バッテリ|エントリ|ギャラリ)(?![ーァ-ヶ])/g,'語末に「ー」','chk','-ty、-ry など y で終わる語も長音符号を用いて書く（'+K+' 解説Ⅰ-3エ）。法令名（サイバーセキュリティ基本法など）・固有名詞・所属団体の用語集で決まった書き方があれば、それに従う'],
+    // 数字（Ⅰ-4）
+    [/[0-9０-９]+[ヶヵケカ](所|月|年)/g,'○か所・○か月','fix','算用数字を使う横書きでは「３か所」「７か月」と書き、「３ヶ所」「７カ月」とはしない（'+K+' Ⅰ-4ケ）'],
+    [/[0-9０-９]+[千百](?![万億兆円]?[0-9０-９])/g,'5,000・300 のように数字で書く','fix','兆・億・万は漢字を使うが、千・百は「５千」「３百」としないで「5,000」「300」と書く（'+K+' 解説Ⅰ-4ウ）'],
+    [/(?<![0-9０-９,，.．\-‐－―ー−〒#＃/／:：（(～〜])[0-9０-９]{5,}(?![0-9０-９,.\-‐－−/／:：～〜]|年|号|\s年)/g,'三桁ごとにコンマ（例：62,250）','chk','四桁以上の数は三桁ごとにコンマで区切る（'+K+' Ⅰ-4イ）。番号・コードならそのまま'],
+    [/(?<![0-9０-９,，.．\-‐－―ー−〒#＃第/／:：（(～〜])[1-9１-９][0-9０-９]{3}(?![0-9０-９,.\-‐－−/／:：～〜）)]|年|号|番|\s年)/g,'三桁ごとにコンマ（例：5,000）','chk','四桁以上の数は三桁ごとにコンマで区切る（'+K+' Ⅰ-4イ）。西暦・番号・コードならそのまま'],
+    // 符号（Ⅰ-5、Ⅰ-6）
+    [/(?<=[ぁ-んァ-ヶ一-龠々）」])．/g,'。','fix','句点には「。」を用い、句点に「．」（ピリオド）は用いない（'+K+' 解説Ⅰ-5(1)ア）'],
+    [/[ゝゞヽヾ〻]/g,'同じ字を書く','fix','繰り返し符号は「々」のみを用いる（'+K+' Ⅰ-6イ）'],
+    [/[？！]/g,'？・！を使わない書き方','chk','「？」「！」は解説・広報等で必要に応じて使ってよいとされている（'+K+' Ⅰ-5(2)ア）。告示・通知等や記録・公開資料等では使わない書き方を考える','t'],
+    [/[〈〉《》［］〔〕｛｝]/g,'（）か「」','chk','括弧は（）と「」を基本とし、そのほかの括弧はむやみに用いない（'+K+' Ⅰ-5(1)ウ・キ）'],
+    [/[『』]/g,'「」','chk','「」の中に「」を重ねて用いる。『』は解説・広報等で使うこともある（'+K+' 解説Ⅰ-5(1)ウ）','t'],
+    [/[①-⑳㈱㈲㍻㍼㍽㍾㎝㎏㎡]/g,'(1) や 株式会社・平成・cm のように書く','chk','丸囲み数字や単位記号は、電子的な情報交換で正しく伝わらないことがある（'+K+' Ⅰ-6カ）'],
+    [/[ｦ-ﾟ]+/g,'全角の片仮名','fix','半角カナ文字は、電子的な情報交換で正しく伝わらないことがある（'+K+' Ⅰ-6カ）'],
+    // 用語（Ⅱ）
+    ['頻回','頻繁に、何回も','fix','専門用語は日常語に言い換える（'+K+' Ⅱ-2ア）'],
+    ['アジェンダ','議題','chk','なじみのない外来語は漢語や和語に言い換える（'+K+' Ⅱ-3イ）'],
+    ['インキュベーション','起業支援','chk','同上'],['インタラクティブ','双方向的','chk','同上'],['サプライヤー','仕入先、供給業者','chk','同上'],
+    ['喫緊の課題','すぐに対応すべき重要な課題','chk','府省庁内でよく用いる語は、広く一般向けでは言い換える（'+K+' 解説Ⅱ-6ア）','k'],
+    ['可及的速やかに','できる限り早く','chk','同上','k'],
+    ['より開始','から開始','chk','時や場所の起点を示すには「から」を用いて、「より」は用いない（'+K+' Ⅱ-5イ(ア)）'],
+    [/(時|分|日|月|年度|曜日|午前|午後|本日|明日|今後|同日|翌日|当日|会場|窓口|本庁)より(?![も多少高低早遅前後大小良長短強弱広狭重軽厚薄速遅一層])/g,'から','chk','起点は「から」、比較は「より」で使い分ける（'+K+' Ⅱ-5イ(ア)）'],
+    [/幾つか|多少|多め|少なめ|早めに|急いで|しばしば|しばらく(?!お待ち)/g,'数・日付・期限','chk','程度や時期を表す言葉は意味が曖昧になりがち。数や量は具体的な数字を、時期は日付や時間を示す（'+K+' Ⅱ-5イ(イ)）'],
+    ['諸先生方','諸先生、先生方','fix','意味が重複する表現は、むやみに用いない（例：諸先生方 → 諸先生、先生方。'+K+' Ⅱ-5ウ(ア)）'],
+    [/(?<![一-龠])各(?!務)[^、。\n\s]{1,8}ごとに/g,'各…で、…ごとに','chk','意味が重複する表現は、むやみに用いない（例：各都道府県ごとに → 各都道府県で、都道府県ごとに。'+K+' Ⅱ-5ウ(ア)）'],
+    [/第[0-9０-９一二三四五六七八九十]+日目/g,'第○日、○日目','fix','意味が重複する表現は、むやみに用いない（例：第１日目 → 第１日、１日目。'+K+' Ⅱ-5ウ(ア)）'],
+    [/約[0-9０-９,，]+[^、。\n\s]{0,3}(くらい|ぐらい)/g,'約○、○くらい','chk','意味が重複する表現は、むやみに用いない（例：約20名くらい → 約20名、20名くらい。'+K+' Ⅱ-5ウ(ア)）'],
+    ['違和感を感じ','違和感を覚え、違和感があ','fix','意味が重複する表現は、むやみに用いない（例：違和感を感じる → 違和感を覚える、違和感がある。'+K+' 解説Ⅱ-5ウ(ア)）'],
+    [/従来から|まず最初に|返事を返|被害を被/g,'従来・最初に・返事をする・被害を受ける','chk','意味が重複する表現。慣用や強調のために用いる場合もあり、一概に誤りとは言えない（'+K+' 解説Ⅱ-5ウ(ア)）'],
+    [/することができ(る|ます|ない|ません)/g,'できる','chk','回りくどい言い方はしない（例：利用することができる → 利用できる。'+K+' Ⅱ-5ウ(イ)）','k'],
+    [/を実施し(た|ます|ました|て)/g,'…した','chk','回りくどい言い方はしない（例：調査を実施した → 調査した。'+K+' Ⅱ-5ウ(イ)）'],
+    ['ということになる','（削る）','chk','回りくどい言い方はしない（例：問題があるということになる → 問題がある。'+K+' 解説Ⅱ-5ウ(イ)）'],
+    [/(?<!ありがとう|おめでとう|おはよう)ございます/g,'です・ます','chk','解説・広報等における文末は「です・ます」を基調とし、「ございます」は用いない（'+K+' Ⅱ-6ウ）','k'],
+    [/申します|参ります/g,'言います・行きます など','chk','「申します」「参ります」も読み手に配慮する特別な場合を除いては使わない（'+K+' Ⅱ-6ウ）','k'],
+    [/賜[りわっ]|たまわ[りる]/g,'（ら）れる程度の言い方','chk','程度の高い敬語は使わず、助動詞「（ら）れる」を用いる程度の言い方を標準とする（'+K+' 解説Ⅱ-6ウ）','k'],
+    [/女医|女流|女史/g,'性別を示す必要があるか確かめる','chk','男性側に対応する語がない言葉。情報を伝える上で性別を示すことが必要かどうか、慎重に判断する（'+K+' 解説Ⅱ-7ア）'],
+    ['のメッカ','中心地、多い場所','chk','メッカは宗教上の聖地であり、たとえとして適切でない場合がある（'+K+' 解説Ⅱ-7ア）'],
+    ['帰国子女','帰国学生、帰国児童','chk','広く一般に読んでもらう解説・広報等では言い換えておくなどの配慮もできる（'+K+' 解説基本的な考え方2(3)イ）','k'],
+    ['橋梁','橋','fix','聞き取りにくく難しい漢語を言い換える（'+K+' Ⅱ-8ア）','k'],['塵埃','ほこり','fix','同上','k'],['眼瞼','まぶた','fix','同上','k'],
+    ['橋梁','橋りょう（または振り仮名）','chk','表にない漢字だけを仮名書きにするか、振り仮名を付ける（'+K+' 解説Ⅰ-1(2)エ）','t'],['塵埃','じんあい（または振り仮名）','chk','同上','t'],['眼瞼','眼けん（または振り仮名）','chk','同上','t'],
+    [/(?<![一-龠])[模擬賭滅]す[るれ]/g,'似せる・なぞらえる・賭ける・滅ぼす','chk','「漢字１字＋する」型の動詞を多用しない（'+K+' Ⅱ-8イ）','k'],
+    // 文体（Ⅲ-1）
+    [/のごとく|のごとき/g,'のように','fix','文語の名残に当たる言い方は、分かりやすい口語体に言い換える（'+K+' Ⅲ-1エ）'],
+    [/[かがたなばまらわ]んとする/g,'…ようとする','chk','文語の名残に当たる言い方は、分かりやすい口語体に言い換える（例：進まんとする → 進もうとする。'+K+' Ⅲ-1エ）'],
+    ['大いなる','大きな','fix','文語の名残に当たる言い方は、分かりやすい口語体に言い換える（例：大いなる進歩 → 大きな進歩。'+K+' Ⅲ-1エ）'],
+    [/べからざる/g,'…できない、変えられない','fix','文語の名残に当たる言い方は、分かりやすい口語体に言い換える（例：動かすべからざる原則 → 変えられない原則。'+K+' 解説Ⅲ-1エ）'],
+    [/しつつも/g,'しながらも','chk','文語の名残に当たる言い方は、日常的な口語に言い換える（例：～しつつも → ～しながらも。'+K+' 解説Ⅲ-1エ）','k'],
+    [/とみなし/g,'とみて','chk','日常的な口語を用いて書き表せる場合が多い（例：～とみなし → ～とみて。'+K+' 解説Ⅲ-1エ）','k'],
+    [/(?<!なる|成る|しかる|然る)べく(?![もしだ])|べし[。、]/g,'…するように、…しなければならない','fix','「べく」「べし」の形は用いない（'+K+' Ⅲ-1オ）'],
+    ['するべき','すべき','chk','「べき」がサ行変格活用の動詞に続くときは「～すべき」とする（'+K+' Ⅲ-1オ）'],
+    [/べき[。\n]/g,'べきである。','fix','「～すべき」で文末を終えずに「～すべきである」などとする（'+K+' Ⅲ-1オ）'],
+    // 文の書き方（Ⅲ-3）
+    [/ないわけではな|ないことはな|なくはな|ないとは限らな|ないわけにはいかな/g,'肯定の言い方','chk','二重否定はどうしても必要なとき以外には使わない（例：…しないわけではない → …することもある。'+K+' Ⅲ-3コ）']
+  ];
+  R.forEach(function(r,i){if(r[3].indexOf('同上')===0){r.base=R[i-1].base;r[3]=r.base+r[3].slice(2);}else{r.base=r[3];}});
+  var SAMPLE='令和８年度の説明会について、下記の通り、ご案内致します。\n尚、参加を希望する場合は、所属長の承認を得た上で、１１月２０日までに申し込んで下さい。\n申込書は、メール、または、ホームページからダウンロード出来ます。\nすでに申し込んだ方は、さらに手続をする必要はありません。\n欠席する事となった時は、ただちに連絡して頂きますようお願いします。\n会場は午後１時より開場し、定員は約50名くらいです。各課ごとに３ヶ所の会議室を使用することができます。\n当日はユーザ登録の説明も予定していますので、ご都合の良い方は、本市の今年度の研修の案内の資料をあらかじめ確認していただき、参加される職員の名簿を担当課に送付していただくとともに、会場の準備にも協力していただけると幸いです。';
+  var src=document.getElementById('src'),mode=document.getElementById('mode');
+  function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function lineOf(t,i){return t.slice(0,i).split('\n').length;}
+  function docChecks(t){
+    var out=[];
+    var zen=/[０-９]/.test(t),han=/[0-9]/.test(t);
+    if(zen&&han)out.push({k:'chk',to:'算用数字の全角と半角が混ざっています','why':'全角・半角は、文書内で使い分けを統一する。データや金額等の数値は半角数字を用いる（'+K+' Ⅰ-4エ、解説Ⅰ-4エ）'});
+    if(/[Ａ-Ｚａ-ｚ]/.test(t)&&/[A-Za-z]/.test(t))out.push({k:'chk',to:'ローマ字の全角と半角が混ざっています','why':'ローマ字を用いるときは、全角・半角の使い分けを文書内で統一する（'+K+' Ⅰ-6エ）'});
+    if(/、/.test(t)&&/，/.test(t))out.push({k:'chk',to:'読点「、」と「，」が混ざっています','why':'横書きでは読点に「，」を用いてもよいが、一つの文書内でどちらかに統一する（'+K+' Ⅰ-5(1)ア）'});
+    var body=t.split('\n').filter(function(l){return !/^\s*[・\-＊*●○◎◇◆□■→※（(0-9０-９一-九]/.test(l);}).join('\n');
+    var keitai=(body.match(/(です|ます|ました|ません|でした|ください|しょう)[。」]/g)||[]).length;
+    var joutai=(body.match(/(である|であった|であろう|(?<![でま])した|(?<![しでま])った|だ|する|ない|いる|ある)。/g)||[]).length;
+    if(keitai&&joutai)out.push({k:'chk',to:'「です・ます」の文と「である」の文が混ざっています（です・ます '+keitai+'文、である '+joutai+'文）','why':'一つの文書内では、常体と敬体のどちらかで統一する。引用や箇条書の部分に異なる文末が現れるのは問題ない（'+K+' Ⅲ-1イ）'});
+    if(mode.value==='k'){var f=t.split('\n')[0];if(/について$/.test(f.trim()))out.push({k:'chk',to:'1行目の題名が「…について」で終わっています','why':'標題では主題と文書の性格を示す。解説・広報等では「…について」とせずに、より具体的な表現を用いる（例：文化審議会について → 第93回文化審議会（令和2年11月22日）を開催します。'+K+' Ⅲ-2ア）'});}
+    var long=[],re=/[^。\n]+。?/g,m;
+    while((m=re.exec(t))){var s=m[0].trim();var n=s.replace(/\s/g,'').length;if(n>60)long.push({s:m.index,n:n,head:s.slice(0,18)});}
+    long.forEach(function(L){out.push({k:'chk',line:lineOf(t,L.s),to:L.n+'字の文：「'+L.head+'…」','why':'一文を短くする。50～60字ほどになってきたら読みにくくなっていないか意識するとよい（'+K+' Ⅲ-3ア、解説Ⅲ-3ア）'});});
+    var sents=t.split(/。|\n/);var pos=0;sents.forEach(function(s){var c=(s.match(/が、/g)||[]).length;if(c>=2)out.push({k:'chk',line:lineOf(t,pos),to:'1つの文に「が、」が'+c+'回あります：「'+s.trim().slice(0,18)+'…」','why':'接続助詞の「が」や中止法を多用しない。文を区切る（'+K+' Ⅲ-3カ）'});pos+=s.length+1;});
+    var pos2=0;t.split(/。|\n/).forEach(function(s){var m2=s.match(/(?:[^、。\s の]{1,6}の){3,}/);if(m2)out.push({k:'chk',line:lineOf(t,pos2),to:'「の」が続いています：「'+m2[0].slice(0,24)+'」','why':'「の」などの同じ助詞を連続して使わない（例：本年の当課の取組の中心は… → 本年、当課が中心的に取り組んでいるのは…。'+K+' Ⅲ-3キ）'});pos2+=s.length+1;});
+    return out;
+  }
+  function run(){
+    var t=src.value,hits=[],md=mode.value;
+    R.forEach(function(r){
+      if(r[4]&&r[4]!==md)return;
+      if(typeof r[0]==='string'){var i=-1;while((i=t.indexOf(r[0],i+1))>=0){hits.push({s:i,e:i+r[0].length,r:r});}}
+      else{var fl=r[0].flags.indexOf('g')<0?r[0].flags+'g':r[0].flags,re=new RegExp(r[0].source,fl),m;while((m=re.exec(t))){if(!m[0].length){re.lastIndex++;continue;}hits.push({s:m.index,e:m.index+m[0].length,r:r});}}
+    });
+    hits.sort(function(a,b){return a.s-b.s||b.e-a.e;});
+    var kept=[],end=-1;hits.forEach(function(h){if(h.s>=end){kept.push(h);end=h.e;}});
+    var html='',p=0;kept.forEach(function(h){html+=esc(t.slice(p,h.s))+'<mark class="'+h.r[2]+'">'+esc(t.slice(h.s,h.e))+'</mark>';p=h.e;});html+=esc(t.slice(p));
+    document.getElementById('view').innerHTML=html||'（原稿を貼ってください）';
+    var docs=t.trim()?docChecks(t):[];
+    var nf=kept.filter(function(h){return h.r[2]==='fix';}).length,nc=kept.length-nf+docs.length;
+    document.getElementById('sum').textContent=t.trim()?('直す '+nf+'件、確認 '+nc+'件'):'';
+    var li=docs.map(function(d){return '<li class="chk"><div><span class="to">確認：'+esc(d.to)+'</span>'+(d.line?'（'+d.line+'行目）':'（文書全体）')+'</div><div class="why">'+esc(d.why)+'</div></li>';});
+    li=li.concat(kept.map(function(h){var w=t.slice(h.s,h.e);return '<li class="'+h.r[2]+'"><div><span class="to">'+(h.r[2]==='fix'?'直す':'確認')+'：「'+esc(w)+'」→「'+esc(h.r[1])+'」</span>（'+lineOf(t,h.s)+'行目）</div><div class="why">'+esc(h.r[3])+'</div></li>';}));
+    document.getElementById('list').innerHTML=li.join('');
+  }
+  document.getElementById('run').onclick=run;
+  mode.onchange=run;
+  document.getElementById('sample').onclick=function(){src.value=SAMPLE;run();};
+  document.getElementById('clear').onclick=function(){src.value='';run();};
+  src.value=SAMPLE;run();
+})();
+</script>
+</body></html>

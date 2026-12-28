@@ -1,0 +1,281 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src data: blob: https://*.google-analytics.com https://*.googletagmanager.com; font-src data:; connect-src https://tools.aawave.co.jp/api/feedback https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'"><script src="/assets/js/analytics.js" defer></script><script src="/assets/js/feedback-box.js" defer></script><title>フロア図｜AA WAVE</title><meta name="description" content="階ごとに課の場所を置き、機構改革の改正前と改正後を並べて印刷し、場所が変わる課を一覧にします。"><meta property="og:type" content="website"><meta property="og:site_name" content="AA WAVE ツール集"><meta property="og:title" content="フロア図｜AA WAVE"><meta property="og:description" content="階ごとに課の場所を置き、機構改革の改正前と改正後を並べて印刷し、場所が変わる課を一覧にします。"><meta property="og:url" content="https://tools.aawave.co.jp/tools/floor.html"><meta property="og:image" content="https://tools.aawave.co.jp/assets/images/ogp/floor.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#122e29"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2222%22%20fill%3D%22%23122e29%22%2F%3E%3Cg%20transform%3D%22translate%2815%2010%29%20scale%280.75%29%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%2213%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M22%2084%20L98%2084%20M44%20104%20L76%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style>
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+/* 色・寸法はデジタル庁デザインシステム（DADS）の値に合わせ、キーカラーだけAA WAVEの緑にしている */
+:root{
+  --key:#1f7a66;--key-hover:#16614f;--key-active:#122e29;--key-50:#eef6f3;--key-200:#cfe3dc;
+  --gray-50:#f2f2f2;--gray-100:#e6e6e6;--gray-420:#949494;--gray-536:#767676;--gray-600:#666666;--gray-800:#333333;--gray-900:#1a1a1a;
+  --error:#ce0000;--error-bg:#fdeeee;--success:#197a4b;--success-bg:#e6f5ec;--warn:#b78f00;--warn-bg:#fbf5e0;--info:#0017c1;--info-bg:#e8f1fe;
+  --focus:#ffd43d;color-scheme:light
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--gray-800);font:16px/1.7 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;letter-spacing:.02em}
+a{color:var(--key);text-underline-offset:3px}a:hover{color:var(--key-active);text-decoration-thickness:3px}
+:focus-visible{outline:4px solid #000;outline-offset:2px;box-shadow:0 0 0 2px var(--focus);border-radius:4px}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--gray-100)}
+nav{max-width:1120px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--key-active)}.brand img{display:block;height:34px;width:auto}
+.brand-sub{font:500 13px/1 "Jost","Noto Sans JP",sans-serif;letter-spacing:.18em;color:var(--key);border-left:1px solid var(--gray-100);padding-left:12px}
+.navlinks{display:flex;gap:24px;flex-wrap:wrap;font-size:14px}
+main{max-width:1120px;margin:auto;padding:40px 24px 64px}
+h1{font-size:32px;line-height:1.5;font-weight:700;color:var(--gray-900);margin:0 0 8px;letter-spacing:.01em}
+h2{font-size:20px;line-height:1.5;font-weight:700;color:var(--gray-900);margin:0 0 16px}
+h3{font-size:16px;line-height:1.5;font-weight:700;color:var(--gray-900);margin:0 0 4px}
+p{margin:0 0 8px}
+.lead{font-size:17px;margin:0 0 8px}
+.notice{font-size:14px;color:var(--gray-600);margin:0 0 40px}.notice strong{color:var(--gray-800);font-weight:700}
+.step{border-top:1px solid var(--gray-420);padding:32px 0 40px}
+.step h2 .no{display:inline-block;min-width:1.6em;color:var(--key)}
+.small{font-size:14px;color:var(--gray-600)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}.two>*{min-width:0}
+.side .small{margin-bottom:12px}
+#settings .small{margin:-16px 0 24px}
+button,.file{font:inherit;font-weight:700;font-size:16px;line-height:1;letter-spacing:.02em;min-height:48px;padding:8px 16px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-underline-offset:3px}
+button{border:1px solid currentcolor;background:#fff;color:var(--key)}
+button:hover,.file:hover{background:var(--key-50);color:var(--key-hover);text-decoration:underline}
+button.primary{border:4px double transparent;background:var(--key);color:#fff}
+button.primary:hover{background:var(--key-hover);color:#fff}
+button.primary:active{background:var(--key-active)}
+.file{position:relative;border:1px solid currentcolor;background:#fff;color:var(--key)}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.file:focus-within{outline:4px solid #000;outline-offset:2px;box-shadow:0 0 0 2px var(--focus)}
+.pick{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+details{margin-top:12px}summary{cursor:pointer;color:var(--key);font-size:14px;text-decoration:underline;text-underline-offset:3px;width:fit-content}
+details textarea{display:block;width:100%;min-height:120px;margin:8px 0;font:14px/1.6 ui-monospace,"Noto Sans Mono",monospace;border:1px solid var(--gray-600);border-radius:8px;padding:12px 16px}
+.info{font-size:14px;margin-top:12px;overflow-wrap:anywhere}.info b{color:var(--gray-900)}
+.warn{color:var(--gray-800);background:var(--warn-bg);border-left:0;padding:8px 12px;border-radius:8px;margin-top:8px}
+.error{color:var(--error)}
+.actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin:8px 0 24px}
+.row label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--gray-800)}
+select,input[type=text],input[type=number],input[type=date]{font:inherit;font-size:16px;height:40px;padding:0 12px;border:1px solid var(--gray-600);border-radius:8px;background:#fff;color:var(--gray-900);width:13em;max-width:100%}
+select:hover,input:hover{border-color:#000}
+.cks{display:flex;flex-wrap:wrap;gap:8px 24px;margin:8px 0 24px}
+.ck{display:flex;align-items:center;gap:8px;font-size:16px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--key);margin:0}
+.summary{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0 0 8px}
+.summary .ck{font-size:16px}.summary b{font-variant-numeric:tabular-nums;color:var(--gray-900)}
+.mark{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--c);flex:none}
+.t-ng{--c:var(--error);--cb:var(--error-bg)}.t-add{--c:var(--info);--cb:var(--info-bg)}.t-chg{--c:var(--warn);--cb:var(--warn-bg)}.t-same{--c:var(--gray-536);--cb:#fff}.t-info{--c:var(--gray-600);--cb:var(--gray-50)}
+.scroll{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;font-size:16px;line-height:1.3}
+th,td{padding:12px 16px;text-align:left;vertical-align:baseline;border-bottom:1px solid var(--gray-420)}
+thead th{background:var(--gray-100);color:var(--gray-900);font-weight:700;border-bottom-color:var(--gray-536);white-space:nowrap}
+th .sub{display:block;font-weight:400;font-size:14px;color:var(--gray-600);margin-top:4px}
+#result td{white-space:nowrap}#result td.memo{white-space:normal}
+#result td.cat{font-weight:700;color:var(--gray-900)}
+#result td.cat .mark{margin-right:8px;vertical-align:-1px}
+#result tr:hover td{background:var(--key-50)}
+#result td.hit{background:var(--warn-bg)}#result td.hit b{color:var(--gray-900)}
+#result td.memo{font-size:14px;color:var(--gray-600);min-width:16em}
+#totals{margin-top:0}#totals table{margin:16px 0 0}#totals td.n,#totals th.n{text-align:right;font-variant-numeric:tabular-nums}
+.about ul{margin:0;padding-left:1.4em}.about li{margin-bottom:4px}
+footer{max-width:1120px;margin:auto;padding:24px;border-top:1px solid var(--gray-100);font-size:14px;color:var(--gray-600)}
+footer details{margin:0 0 16px}footer summary{font-size:14px}footer details p{margin-top:8px}
+.offline .online-only{display:none!important}
+@media(max-width:700px){nav{padding:12px 16px}.navlinks{gap:16px}main{padding:24px 16px 48px}h1{font-size:26px}.two{grid-template-columns:1fr;gap:32px}.step{padding:24px 0 32px}footer{padding:24px 16px}}
+@media print{header,footer,.notice,.actions,#settings,.about,section.step:first-of-type{display:none!important}main{max-width:none;padding:0}.step{border:0;padding:0}#out{display:block!important}table{font-size:10pt}th,td{padding:4px 8px}}
+main.wide{max-width:none;padding:0}
+.top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding:16px 24px;border-bottom:1px solid var(--gray-100)}
+.top h1{font-size:22px;margin:0}.top p{margin:0;font-size:14px;color:var(--gray-600)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;padding:12px 24px;border-bottom:1px solid var(--gray-100)}
+.grp{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.bar button,.bar .file,.side button,.side .file{min-height:40px;font-size:14px;padding:8px 14px}
+label.f{display:flex;flex-direction:column;gap:2px;font-size:13px}
+.bar select{width:auto;height:40px}.bar input[type=number]{width:5em;height:40px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:calc(100vh - 200px)}
+.stage{overflow:auto;background:var(--gray-50);padding:16px}
+.ttl{display:block;width:100%!important;max-width:640px;margin:0 0 8px;font-weight:700}
+#svg{background:#fff;display:block;touch-action:none;box-shadow:0 0 0 1px var(--gray-100)}
+.side{border-left:1px solid var(--gray-100);padding:16px;overflow:auto;max-height:calc(100vh - 200px)}
+.side h2{font-size:16px;margin:16px 0 8px}.side h2:first-child{margin-top:0}
+.side textarea{display:block;width:100%;min-height:120px;margin:8px 0;font:13px/1.5 ui-monospace,monospace;border:1px solid var(--gray-600);border-radius:8px;padding:8px}
+.msg{font-size:13px;color:var(--gray-600);margin:8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:8px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:3px;border:1px solid var(--gray-420)}
+.pool{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.pool button{width:100%;justify-content:flex-start;min-height:36px;font-weight:400;color:var(--gray-900);border-color:var(--gray-420);text-align:left;line-height:1.3}
+.pool button.on{outline:3px solid var(--key);outline-offset:-1px;background:var(--key-50)}
+.pool i{width:12px;height:12px;border-radius:3px;flex:none;border:1px solid var(--gray-420)}
+#printArea{display:none}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{border-left:0;max-height:none}}
+@media print{.top,.bar,.wrap{display:none!important}#printArea{display:block}#printArea h2{font-size:14pt;margin:0 0 4mm}#printArea .legend{font-size:9pt}}
+.tabs{display:flex;border:1px solid var(--key);border-radius:8px;overflow:hidden}
+.bar .tabs button{border:0;border-radius:0;border-right:1px solid var(--key);min-height:40px}
+.bar .tabs button:last-child{border-right:0}
+.bar .tabs button[aria-pressed=true]{background:var(--key);color:#fff}
+#views{display:block}#views.pair{display:flex;gap:12px;flex-wrap:wrap}
+.fsvg{background:#fff;display:block;touch-action:none;box-shadow:0 0 0 1px var(--gray-100)}
+.side .grp input[type=number]{width:5em}.side .grp input[type=text]{width:10em}
+.side table{border-collapse:collapse;font-size:13px;width:100%}.side th,.side td{padding:4px 6px;border-bottom:1px solid var(--gray-420);text-align:left}.side thead th{background:var(--gray-100)}
+@media print{#printArea .prow{display:flex;gap:8mm}#printArea table{border-collapse:collapse;font-size:9pt;margin-top:4mm}#printArea th,#printArea td{border-bottom:.2mm solid #666;padding:1mm 3mm;text-align:left}.pfloor{break-inside:avoid;margin-bottom:6mm}}
+#views svg text,#printArea svg text{letter-spacing:0}
+.side input[type=color]{width:48px;height:40px;padding:2px;border:1px solid var(--gray-600);border-radius:8px;background:#fff;cursor:pointer}
+</style><body><header><nav><a class="brand online-only" href="../index.html"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20434%20120%22%20width%3D%22434%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%231f7a66%22%2F%3E%3Cpath%20d%3D%22M8%2064%20L112%2064%22%20stroke%3D%22%23122e29%22%2F%3E%3Cpath%20d%3D%22M22%2078%20L98%2078%20M36%2091%20L84%2091%20M50%20104%20L70%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28140%2018%29%20scale%280.46%29%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cap1%22%3E%3Crect%20x%3D%22-20%22%20y%3D%220%22%20width%3D%22658%22%20height%3D%22100%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23cap1%29%22%3E%3Cpath%20d%3D%22M-4%20110%20L38%200%20L80%20110%20M13%2066%20L63%2066%20M94%20110%20L136%200%20L178%20110%20M111%2066%20L161%2066%20M235%20-10%20L268%20100%20L298%200%20L328%20100%20L361%20-10%20M370%20110%20L412%200%20L454%20110%20M387%2066%20L437%2066%20M463%20-10%20L504%20100%20L545%20-10%20M618%200%20H566%20V100%20H618%20M566%2050%20H612%22%20fill%3D%22none%22%20stroke%3D%22%23122e29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22miter%22%20stroke-miterlimit%3D%2220%22%20stroke-linecap%3D%22butt%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="AA WAVE" width="122" height="34"><span class="brand-sub">TOOLS</span></a><span class="brand offline-only" hidden><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20434%20120%22%20width%3D%22434%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%231f7a66%22%2F%3E%3Cpath%20d%3D%22M8%2064%20L112%2064%22%20stroke%3D%22%23122e29%22%2F%3E%3Cpath%20d%3D%22M22%2078%20L98%2078%20M36%2091%20L84%2091%20M50%20104%20L70%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28140%2018%29%20scale%280.46%29%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cap1%22%3E%3Crect%20x%3D%22-20%22%20y%3D%220%22%20width%3D%22658%22%20height%3D%22100%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23cap1%29%22%3E%3Cpath%20d%3D%22M-4%20110%20L38%200%20L80%20110%20M13%2066%20L63%2066%20M94%20110%20L136%200%20L178%20110%20M111%2066%20L161%2066%20M235%20-10%20L268%20100%20L298%200%20L328%20100%20L361%20-10%20M370%20110%20L412%200%20L454%20110%20M387%2066%20L437%2066%20M463%20-10%20L504%20100%20L545%20-10%20M618%200%20H566%20V100%20H618%20M566%2050%20H612%22%20fill%3D%22none%22%20stroke%3D%22%23122e29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22miter%22%20stroke-miterlimit%3D%2220%22%20stroke-linecap%3D%22butt%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="AA WAVE" width="122" height="34"><span class="brand-sub">TOOLS</span></span><div class="navlinks"><a class="online-only" href="../index.html">ツール一覧</a><a href="./floor.html" download="floor.html">HTMLをダウンロード</a><a class="online-only" href="../terms.html">利用上の注意</a><a href="https://tools.aawave.co.jp/feedback.html?tool=floor" target="_blank" rel="noopener">改善のご要望</a></div></nav></header><main class="wide"><style id="pageStyle">@page{size:A3 landscape;margin:10mm}</style>
+<div class="top"><h1>フロア図</h1><p>階ごとに課の場所を置き、改正前と改正後を並べて印刷します。<strong>試用・参考用です。</strong>端末内で処理し、送信も保存もしません。</p></div>
+<div class="bar">
+ <div class="grp" role="group" aria-label="表示"><div class="tabs"><button type="button" data-s="before" aria-pressed="false">改正前</button><button type="button" data-s="after" aria-pressed="true">改正後</button><button type="button" data-s="both" aria-pressed="false">並べて見る</button></div></div>
+ <div class="grp"><label class="f">階<select id="floorSel"></select></label><button type="button" id="addFloor">階を足す</button></div>
+ <div class="grp"><button type="button" id="addKa">課を置く</button><button type="button" id="addFix">階段・トイレ等</button><button type="button" id="copyBefore">改正前を改正後に写す</button></div>
+ <div class="grp"><label class="f">印刷<select id="printWhat"><option value="both">この階の改正前と改正後</option><option value="after">全部の階の改正後</option></select></label><label class="f">用紙<select id="paper"><option value="A3">A3横</option><option value="A4">A4横</option></select></label><button type="button" id="print" class="primary">印刷</button><button type="button" id="save">作業を保存</button><label class="file">作業を開く<input type="file" id="open" accept=".json"></label><button type="button" id="sample">見本</button></div>
+</div>
+<div class="wrap">
+ <div class="stage"><input type="text" id="title" class="ttl" aria-label="図の題名"><div id="views"></div><p class="msg">課の箱はドラッグで動かし、右下の角で大きさを変えます。押すと右で名前と色を直せます。階段・トイレ等は改正前と改正後の両方に出ます。</p></div>
+ <div class="side">
+  <div id="selBox"></div>
+  <h2>階の大きさ</h2><div class="grp"><label class="f">名前<input type="text" id="fName"></label><label class="f">横 m<input type="number" id="fW" min="5" step="1"></label><label class="f">縦 m<input type="number" id="fH" min="5" step="1"></label></div><button type="button" id="delFloor">この階を消す</button>
+  <h2>場所が変わる課</h2><div id="changes"></div>
+ </div>
+</div>
+<div id="printArea"></div>
+</main><footer><details><summary>利用上の注意・免責事項</summary><p>このツールは、技術の活用例を試すための参考用ツールです。機密情報、個人情報、業務上公開できない情報は入力しないでください。結果の正確性・完全性・最新性や、特定業務への適合性は保証しません。正式な資料の作成や判断に使う場合は、原資料と照合してください。</p><p>利用者の端末・ブラウザ・拡張機能・保存ファイルの管理は利用者自身で行ってください。ダウンロードして使う場合も、所属組織の情報管理ルールに従ってください。法令上責任を制限できない場合を除き、本ツールの利用によって生じた損害について、提供者は責任を負いません。</p><p><a href="https://tools.aawave.co.jp/terms.html" target="_blank" rel="noopener">利用上の注意・免責事項の全文（terms.html）</a></p></details><span>© 2026 AA WAVE合同会社</span></footer><script>if(location.protocol==='file:'){document.documentElement.classList.add('offline');document.querySelector('.offline-only').hidden=false;}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const COLORS = ['#dcefe8', '#e3ecfb', '#fbefd9', '#f3e3f6', '#e9f3d8', '#fde3e1', '#e0f2f6', '#efe9dc', '#e6e0f8', '#f8ecd4'];
+let S = blank(), floor = null, mode = 'after', sel = null, seq = 1;
+function blank() { return { title: '', paper: 'A3', floors: [], before: [], after: [], fixed: [], colors: {} }; }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nid = p => p + (seq++);
+const snap = v => Math.round(v * 2) / 2; // 0.5m単位
+const fl = () => S.floors.find(f => f.id === floor);
+function autoColor(name) { let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; }
+function colorOf(name, fixed) { return (S.colors || {})[(fixed ? '固定:' : '') + name] || (fixed ? '#e6e6e6' : autoColor(name)); }
+function ink(hex) { const n = parseInt(hex.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 < 140 ? '#fff' : '#1a1a1a'; }
+const list = st => st === 'before' ? S.before : S.after;
+
+function el(tag, a, parent, txt) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; if (parent) parent.appendChild(e); return e; }
+function drawFloor(svg, st, f, forPrint, wmm) {
+  svg.innerHTML = ''; const pad = 1.5;
+  svg.setAttribute('viewBox', `${-pad} ${-pad - 2} ${f.w + pad * 2} ${f.h + pad * 2 + 2}`);
+  if (forPrint) { svg.setAttribute('width', wmm + 'mm'); svg.setAttribute('height', wmm * (f.h + pad * 2 + 2) / (f.w + pad * 2) + 'mm'); }
+  el('text', { x: 0, y: -0.8, 'font-size': 1.1, 'font-weight': 700, fill: '#1a1a1a' }, svg, `${f.name}（${st === 'before' ? '改正前' : '改正後'}）`);
+  el('rect', { x: 0, y: 0, width: f.w, height: f.h, fill: '#fff', stroke: '#333', 'stroke-width': .15 }, svg);
+  const blocks = S.fixed.filter(b => b.floor === f.id).map(b => ({ b, fixed: true })).concat(list(st).filter(b => b.floor === f.id).map(b => ({ b })));
+  for (const { b, fixed } of blocks) {
+    const g = el('g', { 'data-id': b.id, 'data-st': st }, svg);
+    const on = !forPrint && sel && sel.id === b.id;
+    el('rect', { x: b.x, y: b.y, width: b.w, height: b.h, fill: colorOf(b.name, fixed), stroke: on ? '#1f7a66' : '#666', 'stroke-width': on ? .2 : .06, class: 'body', style: forPrint ? '' : 'cursor:move' }, g);
+    const fs = Math.min(.9, b.h * .35, b.w / Math.max(2, b.name.length) * 1.05);
+    el('text', { x: b.x + b.w / 2, y: b.y + b.h / 2, 'font-size': fs, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: ink(colorOf(b.name, fixed)), 'font-weight': fixed ? 400 : 700 }, g, b.name);
+    if (!forPrint) el('rect', { x: b.x + b.w - .6, y: b.y + b.h - .6, width: .6, height: .6, fill: on ? '#1f7a66' : '#949494', class: 'rs', style: 'cursor:nwse-resize' }, g);
+  }
+}
+function views() {
+  const box = $('views'); box.innerHTML = ''; const f = fl(); if (!f) { box.innerHTML = '<p class="msg">「階を足す」で始めてください。</p>'; return; }
+  const sts = mode === 'both' ? ['before', 'after'] : [mode];
+  box.className = mode === 'both' ? 'pair' : '';
+  sts.forEach(st => { const svg = el('svg', { xmlns: NS, class: 'fsvg' }, box); drawFloor(svg, st, f, false); bind(svg); });
+  const w = Math.max(300, (box.clientWidth || 800) / sts.length - (sts.length > 1 ? 12 : 0));
+  box.querySelectorAll('svg').forEach(s => { s.setAttribute('width', w); const vb = s.viewBox.baseVal; s.setAttribute('height', w * vb.height / vb.width); });
+}
+function find(id) { for (const k of ['before', 'after', 'fixed']) { const b = S[k].find(x => x.id === id); if (b) return { b, k }; } return null; }
+function bind(svg) {
+  svg.addEventListener('pointerdown', e => {
+    const g = e.target.closest('[data-id]'); if (!g) { sel = null; all(); return; }
+    const hit = find(g.dataset.id); sel = { id: hit.b.id };
+    const p = pt(svg, e); drag = { svg, b: hit.b, p, x0: hit.b.x, y0: hit.b.y, w0: hit.b.w, h0: hit.b.h, rs: e.target.classList.contains('rs') };
+    svg.setPointerCapture(e.pointerId); views(); side();
+  });
+}
+let drag = null;
+function pt(svg, e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+document.addEventListener('pointermove', e => {
+  if (!drag) return; const live = document.querySelector(`#views [data-id="${drag.b.id}"]`); const svg = live ? live.ownerSVGElement : drag.svg;
+  const p = pt(svg, e), dx = p.x - drag.p.x, dy = p.y - drag.p.y, f = fl();
+  if (drag.rs) { drag.b.w = Math.max(1, snap(drag.w0 + dx)); drag.b.h = Math.max(1, snap(drag.h0 + dy)); }
+  else { drag.b.x = Math.min(f.w - drag.b.w, Math.max(0, snap(drag.x0 + dx))); drag.b.y = Math.min(f.h - drag.b.h, Math.max(0, snap(drag.y0 + dy))); }
+  drag.p0moved = true; views();
+});
+document.addEventListener('pointerup', () => { if (drag) { drag = null; all(); } });
+window.addEventListener('resize', () => views());
+
+// 変更一覧（名前、または改正後の「改正前の名前」で照らす）
+function changes() {
+  const fname = id => (S.floors.find(f => f.id === id) || {}).name || '';
+  const rows = [];
+  for (const a of S.after) {
+    const key = a.from || a.name; const b = S.before.find(x => x.name === key);
+    if (!b) rows.push([a.name, '', fname(a.floor), '新設']);
+    else if (b.floor !== a.floor) rows.push([a.name + (a.from && a.from !== a.name ? `（旧 ${a.from}）` : ''), fname(b.floor), fname(a.floor), '階が変わる']);
+    else if (Math.abs(b.x - a.x) + Math.abs(b.y - a.y) > .01) rows.push([a.name + (a.from && a.from !== a.name ? `（旧 ${a.from}）` : ''), fname(b.floor), fname(a.floor), '同じ階で移る']);
+    else if (a.from && a.from !== a.name) rows.push([`${a.name}（旧 ${a.from}）`, fname(b.floor), fname(a.floor), '名前だけ変わる']);
+  }
+  for (const b of S.before) if (!S.after.some(a => (a.from || a.name) === b.name)) rows.push([b.name, fname(b.floor), '', 'なくなる']);
+  return rows;
+}
+function changesHtml() { const r = changes(); return r.length ? `<table><thead><tr><th>課</th><th>改正前</th><th>改正後</th><th></th></tr></thead><tbody>${r.map(x => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(x[3])}</td></tr>`).join('')}</tbody></table>` : '<p class="msg">場所が変わる課はありません。</p>'; }
+
+function side() {
+  const f = fl(); if (f) { $('fName').value = f.name; $('fW').value = f.w; $('fH').value = f.h; }
+  const hit = sel && find(sel.id);
+  if (!hit) { $('selBox').innerHTML = '<h2>選んだ箱</h2><p class="msg">図の中の箱を押してください。</p>'; }
+  else {
+    const b = hit.b, isAfter = hit.k === 'after';
+    $('selBox').innerHTML = `<h2>選んだ箱（${hit.k === 'fixed' ? '階段・トイレ等' : hit.k === 'before' ? '改正前' : '改正後'}）</h2>
+    <div class="grp"><label class="f">名前<input type="text" id="bName" value="${esc(b.name)}"></label>${isAfter ? `<label class="f">改正前の名前<input type="text" id="bFrom" value="${esc(b.from || '')}" placeholder="名前が変わるとき"></label>` : ''}</div>
+    <div class="grp"><label class="f">階<select id="bFloor">${S.floors.map(x => `<option value="${x.id}"${x.id === b.floor ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label><button type="button" id="bDel">消す</button></div>
+    <div class="grp"><label class="f">色<input type="color" id="bColor" value="${colorOf(b.name, hit.k === 'fixed')}"></label><button type="button" id="bAuto">色を元に戻す</button></div>
+    <p class="msg">${hit.k === 'fixed' ? '同じ名前の階段・トイレ等' : '改正前と改正後の同じ名前の課'}がこの色になります。</p>`;
+    $('bName').onchange = e => { b.name = e.target.value; all(); };
+    if ($('bFrom')) $('bFrom').onchange = e => { b.from = e.target.value.trim(); all(); };
+    $('bFloor').onchange = e => { b.floor = e.target.value; floor = b.floor; all(); };
+    const ck = (hit.k === 'fixed' ? '固定:' : '') + b.name;
+    $('bColor').oninput = e => { S.colors = S.colors || {}; S.colors[ck] = e.target.value; views(); };
+    $('bAuto').onclick = () => { if (S.colors) delete S.colors[ck]; all(); };
+    $('bDel').onclick = () => { S[hit.k] = S[hit.k].filter(x => x !== b); sel = null; all(); };
+  }
+  $('changes').innerHTML = changesHtml();
+}
+function all() {
+  $('floorSel').innerHTML = S.floors.map(f => `<option value="${f.id}"${f.id === floor ? ' selected' : ''}>${esc(f.name)}</option>`).join('');
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === mode));
+  views(); side();
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { mode = b.dataset.s; all(); });
+$('floorSel').onchange = e => { floor = e.target.value; sel = null; all(); };
+$('addFloor').onclick = () => { const f = { id: nid('f'), name: `${S.floors.length + 1}階`, w: 40, h: 20 }; S.floors.push(f); floor = f.id; all(); };
+$('delFloor').onclick = () => { if (!fl()) return; const id = floor; S.floors = S.floors.filter(f => f.id !== id); ['before', 'after', 'fixed'].forEach(k => { S[k] = S[k].filter(b => b.floor !== id); }); floor = S.floors[0] ? S.floors[0].id : null; all(); };
+$('fName').onchange = e => { if (fl()) { fl().name = e.target.value; all(); } };
+$('fW').onchange = e => { if (fl()) { fl().w = Math.max(5, +e.target.value || 5); all(); } };
+$('fH').onchange = e => { if (fl()) { fl().h = Math.max(5, +e.target.value || 5); all(); } };
+$('addKa').onclick = () => { if (!fl()) return; const st = mode === 'before' ? 'before' : 'after'; const b = { id: nid('b'), name: '新しい課', floor, x: 1, y: 1, w: 8, h: 5 }; list(st).push(b); sel = { id: b.id }; all(); $('bName').focus(); $('bName').select(); };
+$('addFix').onclick = () => { if (!fl()) return; const b = { id: nid('x'), name: '階段', floor, x: 1, y: 1, w: 3, h: 4 }; S.fixed.push(b); sel = { id: b.id }; all(); $('bName').focus(); $('bName').select(); };
+$('copyBefore').onclick = () => { S.after = S.before.map(b => Object.assign({}, b, { id: nid('b'), from: '' })); mode = 'after'; sel = null; all(); };
+$('title').onchange = e => { S.title = e.target.value; };
+$('paper').onchange = e => { S.paper = e.target.value; };
+
+// 印刷
+$('print').onclick = () => {
+  $('pageStyle').textContent = `@page{size:${S.paper} landscape;margin:10mm}`;
+  const W = S.paper === 'A3' ? 400 : 277; const pa = $('printArea');
+  pa.innerHTML = `<h2>${esc(S.title || 'フロア図')}</h2>`;
+  const add = (st, f, w) => { const s = el('svg', { xmlns: NS }, null); drawFloor(s, st, f, true, w); return s; };
+  if ($('printWhat').value === 'both') {
+    const f = fl(); if (!f) return; const row = document.createElement('div'); row.className = 'prow';
+    row.appendChild(add('before', f, (W - 8) / 2)); row.appendChild(add('after', f, (W - 8) / 2)); pa.appendChild(row);
+    pa.insertAdjacentHTML('beforeend', changesHtml());
+  } else S.floors.forEach(f => { const d = document.createElement('div'); d.className = 'pfloor'; d.appendChild(add('after', f, W * .8)); pa.appendChild(d); });
+  window.print();
+};
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0); }
+$('save').onclick = () => download('floor.json', JSON.stringify(S), 'application/json');
+$('open').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d.floors || !d.before || !d.after) throw 0; S = Object.assign(blank(), d); seq = 1000; floor = S.floors[0] && S.floors[0].id; sel = null; $('title').value = S.title || ''; $('paper').value = S.paper || 'A3'; all(); } catch (_) { $('views').insertAdjacentHTML('afterbegin', '<p class="msg">このツールで保存した作業ファイルではありません。</p>'); } e.target.value = ''; };
+
+// 見本（架空の庁舎）
+$('sample').onclick = () => {
+  S = blank(); S.title = '本庁舎 1階・2階の配置（見本）'; $('title').value = S.title;
+  const f1 = { id: nid('f'), name: '1階', w: 40, h: 20 }, f2 = { id: nid('f'), name: '2階', w: 40, h: 20 }; S.floors = [f1, f2];
+  const B = (k, name, f, x, y, w, h, from) => S[k].push({ id: nid('b'), name, floor: f.id, x, y, w, h, from });
+  [f1, f2].forEach(f => { B('fixed', '階段', f, 18, 0, 4, 5); B('fixed', 'EV', f, 22, 0, 3, 5); B('fixed', 'トイレ', f, 36, 0, 4, 6); });
+  B('fixed', '玄関', f1, 17, 16, 6, 4);
+  B('before', '市民課', f1, 0, 8, 12, 12); B('before', '税務課', f1, 12, 8, 5, 12); B('before', '福祉課', f1, 25, 8, 15, 12); B('before', '会計室', f1, 0, 0, 8, 6);
+  B('before', '総務課', f2, 0, 8, 10, 12); B('before', '企画政策課', f2, 10, 8, 10, 12); B('before', '情報政策課', f2, 20, 8, 8, 12); B('before', '子育て支援課', f2, 28, 8, 12, 12);
+  B('after', '市民課', f1, 0, 8, 12, 12); B('after', '課税課', f1, 12, 8, 5, 12, '税務課'); B('after', '福祉課', f1, 25, 8, 9, 12); B('after', '子育て支援課', f1, 34, 8, 6, 12); B('after', '会計室', f1, 0, 0, 8, 6);
+  B('after', '総務課', f2, 0, 8, 10, 12); B('after', '企画政策課', f2, 10, 8, 10, 12); B('after', 'デジタル推進課', f2, 20, 8, 8, 12, '情報政策課'); B('after', '地域連携課', f2, 28, 8, 12, 12);
+  floor = f1.id; mode = 'both'; sel = null; all();
+};
+$('sample').click();
+</script>
+</body></html>

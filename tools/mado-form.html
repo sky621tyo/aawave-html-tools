@@ -1,0 +1,220 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src data: blob: https://*.google-analytics.com https://*.googletagmanager.com; font-src data:; connect-src https://tools.aawave.co.jp/api/feedback https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'"><script src="/assets/js/analytics.js" defer></script><script src="/assets/js/feedback-box.js" defer></script><title>MADO-form 住民票の写し等交付請求書｜AA WAVE</title><meta name="description" content="表計算ソフトなどからコピーしたタブ区切りのデータを貼り付けると、住民票の写し等交付請求書に転記され、そのままA4で印刷できる窓口向けの試作です。"><meta property="og:type" content="website"><meta property="og:site_name" content="AA WAVE ツール集"><meta property="og:title" content="MADO-form 住民票の写し等交付請求書｜AA WAVE"><meta property="og:description" content="表計算ソフトなどからコピーしたタブ区切りのデータを貼り付けると、住民票の写し等交付請求書に転記され、そのままA4で印刷できる窓口向けの試作です。"><meta property="og:url" content="https://tools.aawave.co.jp/tools/mado-form.html"><meta property="og:image" content="https://tools.aawave.co.jp/assets/images/ogp/mado-form.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#122e29"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2222%22%20fill%3D%22%23122e29%22%2F%3E%3Cg%20transform%3D%22translate%2815%2010%29%20scale%280.75%29%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%2213%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M22%2084%20L98%2084%20M44%20104%20L76%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style>
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{--ink:#122e29;--muted:#4f5e5a;--line:#d8e4e0;--bg:#f4f7f6;--accent:#7dafa2;color-scheme:light}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}a{color:#1f7a66;text-underline-offset:4px}button,input,textarea{font:inherit}button{border:1px solid #b5c9c3;border-radius:4px;padding:9px 17px;background:white;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}button:hover{background:#e8f0ed}button.primary{background:#122e29;border-color:#122e29;color:white}button.primary:hover{background:#1f7a66;border-color:#1f7a66;color:#fff}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #1f7a66;outline-offset:3px}
+header{background:white;border-bottom:1px solid var(--line)}nav{max-width:1180px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}.brand img{display:block;height:34px;width:auto}.brand-sub{font:500 13px/1 "Jost","Noto Sans JP",sans-serif;letter-spacing:.18em;color:#1f7a66;border-left:1px solid #d8e4e0;padding-left:12px}.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
+main{max-width:1180px;padding:30px 24px 50px;margin:auto}h1{font-size:30px;line-height:1.45;margin:0 0 12px;color:#122e29}h1 .badge{font:600 11px/1 Arial,sans-serif;letter-spacing:.12em;color:#1f7a66;border:1px solid #7dafa2;border-radius:3px;padding:4px 7px;margin-left:12px;vertical-align:middle}h2{font-size:17px;margin:0 0 10px;color:#122e29}p{margin:0 0 16px}.lead{color:var(--muted)}.notice{background:#eef4f2;border:1px solid #c9dad4;border-left:4px solid #1f7a66;padding:12px 17px;font-size:14px;margin:22px 0}.notice p:last-child{margin:0}.small{font-size:14px;color:var(--muted)}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 18px}[hidden]{display:none!important}.offline .online-only{display:none!important}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:12px}.panel{background:white;border:1px solid var(--line);border-radius:5px;padding:18px 20px}.panel ol{margin:0;padding-left:1.3em;font-size:14px}.panel li{margin-bottom:6px}kbd{font:13px/1 Consolas,monospace;border:1px solid #b5c9c3;border-bottom-width:2px;border-radius:3px;padding:1px 5px;background:#f4f7f6}
+.small-btn{margin-top:6px;padding:4px 12px;font-size:14px}.demo{border-color:#7dafa2;box-shadow:0 0 0 1px #7dafa2 inset}.status{font-size:14px;padding:8px 11px;border-radius:4px;background:#f1f3f2;color:var(--muted)}.status.ok{background:#e3f1ec;color:#1f6b55}.status.warn{background:#fbefe6;color:#9a3b20}
+#paste-area{width:100%;min-height:110px;resize:vertical;border:1px solid #9fb3ad;border-radius:4px;padding:8px 10px;font:13px/1.6 Consolas,"Noto Sans JP",monospace}label.block{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.map{width:100%;border-collapse:collapse;font-size:13px}.map th,.map td{border:1px solid var(--line);padding:4px 7px;text-align:left}.map th{background:#eaf1ee;font-weight:600;width:3.2em;text-align:center}
+.preview{overflow-x:auto}
+.form-sheet{width:794px;max-width:none;margin:0 auto;background:white;color:#111;border:1px solid var(--line);box-shadow:0 1px 4px rgba(18,46,41,.08);padding:48px 52px;font:15px/1.7 "Yu Mincho","YuMincho","Hiragino Mincho ProN","MS Mincho",serif}
+.form-header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:22px}.form-header h2{font-weight:700;font-size:22px;line-height:1.4;letter-spacing:.2em;margin:0;color:#111}.date-box{white-space:nowrap}.fill-line{display:inline-block;min-width:2.2em;text-align:center;border-bottom:1px solid #111;margin:0 3px}
+.form-section{border:1px solid #111}.form-row{display:flex;align-items:center;gap:8px}.label-left{align-items:stretch;gap:0}.form-label{background:#f2f2f2;border-right:1px solid #111;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;padding:10px 6px;line-height:1.5}.w-20{width:20%;flex:none}.form-fields{flex:1;min-width:0;padding:12px 16px;display:flex;flex-direction:column;gap:10px}.field-label{flex:none;width:4.5em;font-size:14px}.field-label.ml-4{margin-left:16px}
+.field-input{border:0;border-bottom:1px solid #777;border-radius:0;padding:2px 4px;background:transparent;color:#111;font-family:inherit;min-width:0}.field-input:focus{background:#f3f8f6;outline:2px solid #7dafa2;outline-offset:1px}.w-full{flex:1;width:0}.w-half{flex:1;width:0}.w-12{width:3.5em}.text-center{text-align:center}.text-lg{font-size:19px}.font-bold{font-weight:700}.mr-1{margin-right:4px}.mt-2{margin-top:0}.mt-4{margin-top:16px}.mt-8{margin-top:30px}
+.form-title{font-weight:700;background:#f2f2f2;border-bottom:1px solid #111;padding:6px 14px}.check-grid{display:grid;grid-template-columns:1fr auto;gap:8px 18px;padding:12px 16px;align-items:center}.check-count{display:flex;align-items:center;gap:6px}.check-options{display:flex;flex-wrap:wrap;gap:8px 26px;padding:10px 16px 12px}.check-options.mt-2{margin-top:0}input[type=checkbox]{width:17px;height:17px;vertical-align:-3px;accent-color:#122e29}.form-fields label{cursor:pointer}
+.office-use-only{border:1px dashed #555}.office-use-only .form-title{background:none;border-bottom:1px dashed #555;font-size:14px}.office-grid{display:grid;grid-template-columns:1fr 1fr 1fr 2fr}.office-cell{height:78px;border-right:1px dashed #555;padding:4px 8px;font-size:13px}.office-cell:last-child{border-right:0}
+footer{max-width:1180px;margin:auto;padding:20px 24px 35px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer details{margin-bottom:16px}summary{cursor:pointer;font-weight:600}details p{margin-top:12px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:700px){nav{padding:14px 18px}.navlinks{gap:12px}.brand-sub{font-size:12px;padding-left:10px}main{padding:24px 16px 35px}h1{font-size:24px}footer{padding-inline:16px}}
+@media print{@page{size:A4 portrait;margin:14mm 15mm}body{background:white}header,footer,main>h1,main>.lead,.notice,.no-print{display:none!important}main{max-width:none;padding:0;margin:0}.layout{display:block}.preview{overflow:visible}.form-sheet{width:auto;border:0;box-shadow:none;padding:0;font-size:11pt}.form-header h2{font-size:17pt}.field-input{border-bottom-color:#555}.text-lg{font-size:14pt}.form-label,.form-title{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.field-input::placeholder{color:transparent}}
+</style><style id="dads">/* DADS（デジタル庁デザインシステム）の寸法と色に合わせる上書き。キーカラーはAA WAVEの緑 */
+:root{--ink:#1a1a1a;--muted:#666;--line:#e6e6e6;--bg:#fff;--accent:#1f7a66;
+  --key:#1f7a66;--key-hover:#16614f;--key-active:#122e29;--key-50:#eef6f3;
+  --gray-100:#e6e6e6;--gray-420:#949494;--gray-536:#767676;--gray-600:#666;--gray-800:#333;--gray-900:#1a1a1a;
+  --focus:#ffd43d}
+body{background:#fff;color:var(--gray-800);line-height:1.7;letter-spacing:.02em}
+a{color:var(--key);text-underline-offset:3px}a:hover{color:var(--key-active);text-decoration-thickness:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:4px solid #000;outline-offset:2px;box-shadow:0 0 0 2px var(--focus);border-radius:4px}
+header{background:#fff;border-bottom:1px solid var(--gray-100)}
+.brand{color:var(--key-active)}.brand-sub{color:var(--key);border-left-color:var(--gray-100)}
+main{padding-top:40px}
+h1{font-size:32px;line-height:1.5;font-weight:700;color:var(--gray-900);letter-spacing:.01em;margin:0 0 8px}
+h2{font-size:20px;line-height:1.5;font-weight:700;color:var(--gray-900)}
+h3{font-size:16px;line-height:1.5;font-weight:700;color:var(--gray-900)}
+.lead{color:var(--gray-800);font-size:17px}
+.notice{background:none;border:0;padding:0;font-size:14px;color:var(--gray-600);margin:0 0 40px}
+.notice strong,.notice b{color:var(--gray-800)}
+.panel{background:none;border:0;border-top:1px solid var(--gray-420);border-radius:0;padding:32px 0 40px;margin:0;box-shadow:none}
+button,.button{font-weight:700;font-size:16px;line-height:1;letter-spacing:.02em;min-height:48px;padding:8px 16px;border-radius:8px;border:1px solid currentcolor;background:#fff;color:var(--key);text-underline-offset:3px}
+button:hover,.button:hover{background:var(--key-50);color:var(--key-hover);text-decoration:underline}
+button.primary,.button.primary{border:4px double transparent;background:var(--key);color:#fff}
+button.primary:hover,.button.primary:hover{background:var(--key-hover);border-color:transparent;color:#fff}
+button.primary:active,.button.primary:active{background:var(--key-active)}
+button:disabled,button:disabled:hover{opacity:1;background:#fff;color:#b3b3b3;border-color:#b3b3b3;text-decoration:none;cursor:not-allowed}
+button.primary:disabled{background:#b3b3b3;color:#fff}
+label{font-weight:700;color:var(--gray-800)}
+input[type=text],input[type=date],input[type=month],input[type=number],input[type=search],input[type=email],input[type=url],input[type=time],textarea,select{border:1px solid var(--gray-600);border-radius:8px;background:#fff;color:var(--gray-900);font-size:16px;padding:8px 12px;min-height:40px}
+textarea{padding:12px 16px}
+input:hover,textarea:hover,select:hover{border-color:#000}
+input[type=checkbox],input[type=radio]{accent-color:var(--key);width:20px;height:20px}
+.small{color:var(--gray-600)}
+.status{color:#197a4b}.error{color:#ce0000}
+table{background:#fff}
+th,td{border:0;border-bottom:1px solid var(--gray-420);padding:12px 16px}
+thead th,th{background:var(--gray-100);color:var(--gray-900);font-weight:700}
+tbody th{background:none}
+summary{color:var(--key);font-weight:400;text-decoration:underline;text-underline-offset:3px;width:fit-content}
+footer{border-top:1px solid var(--gray-100);color:var(--gray-600)}
+footer summary{font-size:14px}
+code{background:#f2f2f2;border-radius:4px;padding:0 4px}
+.group{border-bottom:1px solid var(--gray-420);font-size:20px}
+.shot{border-color:var(--gray-100);border-radius:8px;overflow:hidden}
+.tool h3{font-size:20px}.tool h3 a{color:var(--gray-900)}.tool .note{color:var(--gray-600)}
+@media(max-width:700px){main{padding-top:24px}h1{font-size:26px}.panel{padding:24px 0 32px}button,.button{padding:8px 16px}th,td{padding:8px 12px}}
+@media print{.panel{border:0;padding:0}th,td{border:1px solid #888}thead th{background:#eee}}</style></head><body><header class="no-print"><nav><a class="brand online-only" href="../index.html"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20434%20120%22%20width%3D%22434%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%231f7a66%22%2F%3E%3Cpath%20d%3D%22M8%2064%20L112%2064%22%20stroke%3D%22%23122e29%22%2F%3E%3Cpath%20d%3D%22M22%2078%20L98%2078%20M36%2091%20L84%2091%20M50%20104%20L70%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28140%2018%29%20scale%280.46%29%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cap1%22%3E%3Crect%20x%3D%22-20%22%20y%3D%220%22%20width%3D%22658%22%20height%3D%22100%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23cap1%29%22%3E%3Cpath%20d%3D%22M-4%20110%20L38%200%20L80%20110%20M13%2066%20L63%2066%20M94%20110%20L136%200%20L178%20110%20M111%2066%20L161%2066%20M235%20-10%20L268%20100%20L298%200%20L328%20100%20L361%20-10%20M370%20110%20L412%200%20L454%20110%20M387%2066%20L437%2066%20M463%20-10%20L504%20100%20L545%20-10%20M618%200%20H566%20V100%20H618%20M566%2050%20H612%22%20fill%3D%22none%22%20stroke%3D%22%23122e29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22miter%22%20stroke-miterlimit%3D%2220%22%20stroke-linecap%3D%22butt%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="AA WAVE" width="122" height="34"><span class="brand-sub">TOOLS</span></a><span class="brand offline-only" hidden><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20434%20120%22%20width%3D%22434%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%231f7a66%22%2F%3E%3Cpath%20d%3D%22M8%2064%20L112%2064%22%20stroke%3D%22%23122e29%22%2F%3E%3Cpath%20d%3D%22M22%2078%20L98%2078%20M36%2091%20L84%2091%20M50%20104%20L70%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28140%2018%29%20scale%280.46%29%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cap1%22%3E%3Crect%20x%3D%22-20%22%20y%3D%220%22%20width%3D%22658%22%20height%3D%22100%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23cap1%29%22%3E%3Cpath%20d%3D%22M-4%20110%20L38%200%20L80%20110%20M13%2066%20L63%2066%20M94%20110%20L136%200%20L178%20110%20M111%2066%20L161%2066%20M235%20-10%20L268%20100%20L298%200%20L328%20100%20L361%20-10%20M370%20110%20L412%200%20L454%20110%20M387%2066%20L437%2066%20M463%20-10%20L504%20100%20L545%20-10%20M618%200%20H566%20V100%20H618%20M566%2050%20H612%22%20fill%3D%22none%22%20stroke%3D%22%23122e29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22miter%22%20stroke-miterlimit%3D%2220%22%20stroke-linecap%3D%22butt%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="AA WAVE" width="122" height="34"><span class="brand-sub">TOOLS</span></span><div class="navlinks"><a class="online-only" href="../index.html">ツール一覧</a><a href="./mado-form.html" download="mado-form.html">HTMLをダウンロード</a><a class="online-only" href="../terms.html">利用上の注意</a><a href="https://tools.aawave.co.jp/feedback.html?tool=mado-form" target="_blank" rel="noopener">改善のご要望</a></div></nav></header><main><h1>MADO-form<span class="badge">試作</span></h1><p class="lead">表計算ソフトなどからコピーしたタブ区切りのデータを貼り付けると、住民票の写し等交付請求書に転記します。内容を確かめて、そのままA4で印刷できます。</p><div class="notice"><p><strong>窓口の「書かない手続」を体験できるデモです。</strong>タブ区切りのデータを貼り付けるだけで、交付請求書ができあがる流れを試せます。下の「デモの手順」で、見本のデータを使って試せます。<br>貼り付けた内容は画面の中だけで処理し、外部への送信や、ブラウザ内への保存はしません。実際の住民の情報は入力しないでください。</p></div>
+
+<div class="actions no-print"><button class="primary" type="button" id="btn-sample">見本データで試す</button><button type="button" id="btn-print">申請書を印刷する</button><button type="button" id="btn-clear">入力を消去</button></div>
+
+<div class="layout">
+<aside class="side no-print">
+<div class="panel demo"><h2>デモの手順</h2><ol>
+<li>「見本をコピー」を押すと、試し用のデータがコピーされます。<br><button type="button" id="btn-copy" class="small-btn">見本をコピー</button></li>
+<li>この画面のどこかで <kbd>Ctrl</kbd>+<kbd>V</kbd>（Macは <kbd>⌘</kbd>+<kbd>V</kbd>）を押します。右の申請書に、氏名・住所などが入ります。</li>
+<li>「上の『どなたのものですか』と同じ」にチェックを入れ、必要な証明書を選びます。</li>
+<li>「申請書を印刷する」で、A4の請求書として印刷できます。</li>
+</ol><p class="small" style="margin:10px 0 0">貼り付けを省くなら、上の「見本データで試す」でも同じように入ります。</p></div>
+<div class="panel"><h2>ステータス</h2><div id="status-message" class="status" role="status" aria-live="polite">データ未入力（貼り付け待ち）</div></div>
+<div class="panel"><label class="block" for="paste-area">手動の貼り付け欄</label><textarea id="paste-area" placeholder="ここにタブ区切りのデータを貼り付け…" spellcheck="false"></textarea><p class="small" style="margin:6px 0 0">画面のどこで <kbd>Ctrl</kbd>+<kbd>V</kbd> を押しても読み込みます（申請書の入力欄を除く）。</p></div>
+
+</aside>
+
+<div class="preview">
+<section class="form-sheet" aria-label="住民票の写し等交付請求書">
+<div class="form-header"><h2>住民票の写し等交付請求書</h2><div class="date-box">令和<span class="fill-line" id="date-y"></span>年<span class="fill-line" id="date-m"></span>月<span class="fill-line" id="date-d"></span>日</div></div>
+
+<div class="form-section"><div class="form-row label-left"><div class="form-label w-20">どなたの<br>ものですか</div><div class="form-fields">
+<div class="form-row"><span class="field-label">住所</span><input type="text" id="target-address" class="field-input w-full" aria-label="対象者の住所"></div>
+<div class="form-row"><span class="field-label">世帯主</span><input type="text" id="target-head" class="field-input w-half" aria-label="世帯主"></div>
+<div class="form-row"><span class="field-label">氏名</span><input type="text" id="target-name" class="field-input w-half text-lg font-bold" aria-label="対象者の氏名"><span class="field-label ml-4">生年月日</span><input type="text" id="target-birthdate" class="field-input w-half" aria-label="生年月日"></div>
+</div></div></div>
+
+<div class="form-section mt-4"><div class="form-row label-left"><div class="form-label w-20">窓口に<br>来られた方</div><div class="form-fields">
+<div class="form-row"><label><input type="checkbox" id="check-same" class="mr-1">上の「どなたのものですか」と同じ</label></div>
+<div class="form-row"><span class="field-label">住所</span><input type="text" id="applicant-address" class="field-input w-full" aria-label="窓口に来られた方の住所"></div>
+<div class="form-row"><span class="field-label">氏名</span><input type="text" id="applicant-name" class="field-input w-half text-lg font-bold" aria-label="窓口に来られた方の氏名"></div>
+</div></div></div>
+
+<div class="form-section mt-4"><div class="form-title">必要な証明書（該当するものを✓してください）</div><div class="check-grid">
+<label class="check-item"><input type="checkbox" class="mr-1" data-count="count-all">住民票の写し（世帯全員）</label><div class="check-count"><input type="text" id="count-all" class="field-input w-12 text-center" inputmode="numeric" aria-label="世帯全員の通数">通</div>
+<label class="check-item"><input type="checkbox" class="mr-1" data-count="count-one">住民票の写し（個人のみ）</label><div class="check-count"><input type="text" id="count-one" class="field-input w-12 text-center" inputmode="numeric" aria-label="個人のみの通数">通</div>
+<label class="check-item"><input type="checkbox" class="mr-1" data-count="count-cert">住民票記載事項証明書</label><div class="check-count"><input type="text" id="count-cert" class="field-input w-12 text-center" inputmode="numeric" aria-label="記載事項証明書の通数">通</div>
+</div></div>
+
+<div class="form-section mt-4"><div class="form-title">本籍・筆頭者、マイナンバー等の記載（必要なものは✓）</div><div class="check-options">
+<label><input type="checkbox" class="mr-1">本籍・筆頭者を記載する</label>
+<label><input type="checkbox" class="mr-1">続柄を記載する</label>
+<label><input type="checkbox" class="mr-1">マイナンバー（個人番号）を記載する</label>
+</div></div>
+
+<div class="office-use-only mt-8"><div class="form-title">処理欄（※市役所使用欄）</div><div class="office-grid"><div class="office-cell">受付</div><div class="office-cell">作成</div><div class="office-cell">交付</div><div class="office-cell">本人確認（免・マ・保・他）</div></div></div>
+</section>
+</div>
+</div>
+</main><footer class="no-print"><details><summary>利用上の注意・免責事項</summary><p>このツールは、技術の活用例を試すための試作です。公開ページでは見本データで試してください。結果の正確性・完全性や、特定業務への適合性は保証しません。交付請求書の様式は各市区町村の定めに従い、転記した内容は原本の情報と照合してください。</p><p>利用者の端末・ブラウザ・拡張機能・印刷物の管理は利用者自身で行ってください。ダウンロードして使う場合も、所属団体の情報管理ルールに従ってください。法令上責任を制限できない場合を除き、本ツールの利用によって生じた損害について、提供者は責任を負いません。</p></details><span>© 2026 AA WAVE合同会社</span></footer><script>
+if(location.protocol==='file:'){document.documentElement.classList.add('offline');document.querySelector('.offline-only').hidden=false;}
+
+/* 貼り付けるデータの列。列の並びが違う場合は、ここだけを直します。
+   key：転記先の項目、pos：見出しがないときの列の位置（0から数える）、headers：見出し行で探す名前 */
+const COLUMNS=[
+  {key:'name',label:'氏名',pos:0,headers:['氏名','漢字氏名','名前']},
+  {key:'birthdate',label:'生年月日',pos:1,headers:['生年月日','生年']},
+  {key:'address',label:'住所',pos:2,headers:['住所','現住所','住定地']},
+  {key:'head',label:'世帯主',pos:3,headers:['世帯主','世帯主氏名']}
+];
+const TARGET={name:'target-name',birthdate:'target-birthdate',address:'target-address',head:'target-head'};
+const SAMPLE='氏名\t生年月日\t住所\t世帯主\n見本 太郎\t1985-04-12\t島根県隠岐郡海士町大字海士0000番地\t見本 太郎';
+
+const $=id=>document.getElementById(id);
+const statusEl=$('status-message');
+
+function setStatus(text,kind){statusEl.textContent=text;statusEl.className='status'+(kind?' '+kind:'');}
+
+function wareki(y,m,d){
+  const n=y*10000+m*100+d;let era,ey;
+  if(n>=20190501){era='令和';ey=y-2018;}else if(n>=19890108){era='平成';ey=y-1988;}else if(n>=19261225){era='昭和';ey=y-1925;}else if(n>=19120730){era='大正';ey=y-1911;}else return y+'年'+m+'月'+d+'日';
+  return era+(ey===1?'元':ey)+'年'+m+'月'+d+'日';
+}
+/* 西暦（1985-04-12、1985/4/12、19850412）なら和暦に直す。それ以外はそのまま */
+function formatBirthdate(s){
+  const t=s.trim();
+  const m=t.match(/^(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?$/)||t.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if(!m)return t;
+  const y=+m[1],mo=+m[2],d=+m[3],dt=new Date(y,mo-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return t;
+  return wareki(y,mo,d);
+}
+
+function parseTSV(text){
+  const lines=text.replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim()!=='');
+  if(!lines.length)return null;
+  const rows=lines.map(l=>l.split('\t').map(c=>c.trim().replace(/^"(.*)"$/,'$1')));
+  const first=rows[0];
+  const index={};
+  const hasHeader=COLUMNS.some(c=>c.headers.some(h=>first.includes(h)));
+  COLUMNS.forEach(c=>{
+    if(hasHeader){const i=first.findIndex(v=>c.headers.includes(v));index[c.key]=i;}
+    else index[c.key]=c.pos;
+  });
+  const data=hasHeader?rows[1]:rows[0];
+  if(!data)return {error:'見出しの行だけで、データの行がありません。'};
+  const out={};
+  COLUMNS.forEach(c=>{const i=index[c.key];out[c.key]=i>=0&&i<data.length?data[i]:'';});
+  if(data.length<2&&!hasHeader)return {error:'タブ区切りのデータとして読めませんでした。タブ区切りのデータを貼り付けたか確かめてください。'};
+  return {values:out,extraRows:rows.length-(hasHeader?2:1),hasHeader};
+}
+
+function applyText(text){
+  const r=parseTSV(text);
+  if(!r){setStatus('貼り付けた内容が空でした。','warn');return;}
+  if(r.error){setStatus(r.error,'warn');return;}
+  COLUMNS.forEach(c=>{
+    const v=r.values[c.key]||'';
+    $(TARGET[c.key]).value=c.key==='birthdate'?formatBirthdate(v):v;
+  });
+  syncApplicant();
+  const missing=COLUMNS.filter(c=>!r.values[c.key]).map(c=>c.label);
+  let msg='転記しました（'+(r.values.name||'氏名なし')+'）。';
+  if(r.extraRows>0)msg+='先頭の1人分だけを読み込みました（残り'+r.extraRows+'行は対象外）。';
+  if(missing.length){setStatus(msg+'空欄：'+missing.join('・')+'。内容を確かめてください。','warn');}
+  else setStatus(msg+'内容を確かめてから印刷してください。','ok');
+}
+
+function syncApplicant(){
+  const same=$('check-same').checked;
+  ['address','name'].forEach(k=>{
+    const el=$('applicant-'+k);
+    el.readOnly=same;
+    if(same)el.value=$('target-'+k).value;
+  });
+}
+
+function isFormField(el){return el&&el.closest&&el.closest('.form-sheet')&&/^(INPUT|TEXTAREA)$/.test(el.tagName)&&el.type!=='checkbox';}
+
+document.addEventListener('paste',e=>{
+  if(e.target===$('paste-area')||isFormField(e.target))return;
+  const text=(e.clipboardData||window.clipboardData).getData('text');
+  if(!text)return;
+  e.preventDefault();
+  applyText(text);
+});
+$('paste-area').addEventListener('input',e=>{if(e.target.value.trim())applyText(e.target.value);});
+$('check-same').addEventListener('change',syncApplicant);
+['target-address','target-name'].forEach(id=>$(id).addEventListener('input',syncApplicant));
+document.querySelectorAll('[data-count]').forEach(cb=>cb.addEventListener('change',()=>{const c=$(cb.dataset.count);if(cb.checked&&!c.value)c.value='1';if(!cb.checked)c.value='';}));
+$('btn-copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(SAMPLE);setStatus('見本をコピーしました。この画面で Ctrl+V（Macは ⌘+V）を押してください。','ok');}
+  catch(e){$('paste-area').value=SAMPLE;applyText(SAMPLE);}
+});
+$('btn-print').addEventListener('click',()=>window.print());
+$('btn-sample').addEventListener('click',()=>{$('paste-area').value=SAMPLE;applyText(SAMPLE);});
+$('btn-clear').addEventListener('click',()=>{
+  document.querySelectorAll('.form-sheet input').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value='';});
+  $('paste-area').value='';syncApplicant();setStatus('データ未入力（貼り付け待ち）','');
+});
+
+(function(){
+  const t=new Date(),y=t.getFullYear()-2018;
+  $('date-y').textContent=y===1?'元':y;$('date-m').textContent=t.getMonth()+1;$('date-d').textContent=t.getDate();
+})();
+</script></body></html>

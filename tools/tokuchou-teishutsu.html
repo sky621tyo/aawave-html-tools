@@ -1,0 +1,439 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src data: blob: https://*.google-analytics.com https://*.googletagmanager.com; font-src data:; connect-src https://tools.aawave.co.jp/api/feedback https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'"><script src="/assets/js/analytics.js" defer></script><script src="/assets/js/feedback-box.js" defer></script><title>給与支払報告書の提出漏れ確認｜AA WAVE</title><meta name="description" content="前年度の特別徴収義務者と今年度に受け付けた総括表を指定番号で照合し、未提出の事業所を色分けします。"><meta property="og:type" content="website"><meta property="og:site_name" content="AA WAVE ツール集"><meta property="og:title" content="給与支払報告書の提出漏れ確認｜AA WAVE"><meta property="og:description" content="前年度の特別徴収義務者と今年度に受け付けた総括表を指定番号で照合し、未提出の事業所を色分けします。"><meta property="og:url" content="https://tools.aawave.co.jp/tools/tokuchou-teishutsu.html"><meta property="og:image" content="https://tools.aawave.co.jp/assets/images/ogp/tokuchou-teishutsu.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#122e29"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2222%22%20fill%3D%22%23122e29%22%2F%3E%3Cg%20transform%3D%22translate%2815%2010%29%20scale%280.75%29%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%2213%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M22%2084%20L98%2084%20M44%20104%20L76%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style>
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+/* 色・寸法はデジタル庁デザインシステム（DADS）の値に合わせ、キーカラーだけAA WAVEの緑にしている */
+:root{
+  --key:#1f7a66;--key-hover:#16614f;--key-active:#122e29;--key-50:#eef6f3;--key-200:#cfe3dc;
+  --gray-50:#f2f2f2;--gray-100:#e6e6e6;--gray-420:#949494;--gray-536:#767676;--gray-600:#666666;--gray-800:#333333;--gray-900:#1a1a1a;
+  --error:#ce0000;--error-bg:#fdeeee;--success:#197a4b;--success-bg:#e6f5ec;--warn:#b78f00;--warn-bg:#fbf5e0;--info:#0017c1;--info-bg:#e8f1fe;
+  --focus:#ffd43d;color-scheme:light
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--gray-800);font:16px/1.7 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;letter-spacing:.02em}
+a{color:var(--key);text-underline-offset:3px}a:hover{color:var(--key-active);text-decoration-thickness:3px}
+:focus-visible{outline:4px solid #000;outline-offset:2px;box-shadow:0 0 0 2px var(--focus);border-radius:4px}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--gray-100)}
+nav{max-width:1120px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--key-active)}.brand img{display:block;height:34px;width:auto}
+.brand-sub{font:500 13px/1 "Jost","Noto Sans JP",sans-serif;letter-spacing:.18em;color:var(--key);border-left:1px solid var(--gray-100);padding-left:12px}
+.navlinks{display:flex;gap:24px;flex-wrap:wrap;font-size:14px}
+main{max-width:1120px;margin:auto;padding:40px 24px 64px}
+h1{font-size:32px;line-height:1.5;font-weight:700;color:var(--gray-900);margin:0 0 8px;letter-spacing:.01em}
+h2{font-size:20px;line-height:1.5;font-weight:700;color:var(--gray-900);margin:0 0 16px}
+h3{font-size:16px;line-height:1.5;font-weight:700;color:var(--gray-900);margin:0 0 4px}
+p{margin:0 0 8px}
+.lead{font-size:17px;margin:0 0 8px}
+.notice{font-size:14px;color:var(--gray-600);margin:0 0 40px}.notice strong{color:var(--gray-800);font-weight:700}
+.step{border-top:1px solid var(--gray-420);padding:32px 0 40px}
+.step h2 .no{display:inline-block;min-width:1.6em;color:var(--key)}
+.small{font-size:14px;color:var(--gray-600)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}.two>*{min-width:0}
+.side .small{margin-bottom:12px}
+#settings .small{margin:-16px 0 24px}
+button,.file{font:inherit;font-weight:700;font-size:16px;line-height:1;letter-spacing:.02em;min-height:48px;padding:8px 16px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-underline-offset:3px}
+button{border:1px solid currentcolor;background:#fff;color:var(--key)}
+button:hover,.file:hover{background:var(--key-50);color:var(--key-hover);text-decoration:underline}
+button.primary{border:4px double transparent;background:var(--key);color:#fff}
+button.primary:hover{background:var(--key-hover);color:#fff}
+button.primary:active{background:var(--key-active)}
+.file{position:relative;border:1px solid currentcolor;background:#fff;color:var(--key)}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.file:focus-within{outline:4px solid #000;outline-offset:2px;box-shadow:0 0 0 2px var(--focus)}
+.pick{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+details{margin-top:12px}summary{cursor:pointer;color:var(--key);font-size:14px;text-decoration:underline;text-underline-offset:3px;width:fit-content}
+details textarea{display:block;width:100%;min-height:120px;margin:8px 0;font:14px/1.6 ui-monospace,"Noto Sans Mono",monospace;border:1px solid var(--gray-600);border-radius:8px;padding:12px 16px}
+.info{font-size:14px;margin-top:12px;overflow-wrap:anywhere}.info b{color:var(--gray-900)}
+.warn{color:var(--gray-800);background:var(--warn-bg);border-left:0;padding:8px 12px;border-radius:8px;margin-top:8px}
+.error{color:var(--error)}
+.actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin:8px 0 24px}
+.row label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--gray-800)}
+select,input[type=text],input[type=number],input[type=date]{font:inherit;font-size:16px;height:40px;padding:0 12px;border:1px solid var(--gray-600);border-radius:8px;background:#fff;color:var(--gray-900);width:13em;max-width:100%}
+select:hover,input:hover{border-color:#000}
+.cks{display:flex;flex-wrap:wrap;gap:8px 24px;margin:8px 0 24px}
+.ck{display:flex;align-items:center;gap:8px;font-size:16px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--key);margin:0}
+.summary{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0 0 8px}
+.summary .ck{font-size:16px}.summary b{font-variant-numeric:tabular-nums;color:var(--gray-900)}
+.mark{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--c);flex:none}
+.t-ng{--c:var(--error);--cb:var(--error-bg)}.t-add{--c:var(--info);--cb:var(--info-bg)}.t-chg{--c:var(--warn);--cb:var(--warn-bg)}.t-same{--c:var(--gray-536);--cb:#fff}.t-info{--c:var(--gray-600);--cb:var(--gray-50)}
+.scroll{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;font-size:16px;line-height:1.3}
+th,td{padding:12px 16px;text-align:left;vertical-align:baseline;border-bottom:1px solid var(--gray-420)}
+thead th{background:var(--gray-100);color:var(--gray-900);font-weight:700;border-bottom-color:var(--gray-536);white-space:nowrap}
+th .sub{display:block;font-weight:400;font-size:14px;color:var(--gray-600);margin-top:4px}
+#result td{white-space:nowrap}#result td.memo{white-space:normal}
+#result td.cat{font-weight:700;color:var(--gray-900)}
+#result td.cat .mark{margin-right:8px;vertical-align:-1px}
+#result tr:hover td{background:var(--key-50)}
+#result td.hit{background:var(--warn-bg)}#result td.hit b{color:var(--gray-900)}
+#result td.memo{font-size:14px;color:var(--gray-600);min-width:16em}
+#totals{margin-top:0}#totals table{margin:16px 0 0}#totals td.n,#totals th.n{text-align:right;font-variant-numeric:tabular-nums}
+.about ul{margin:0;padding-left:1.4em}.about li{margin-bottom:4px}
+footer{max-width:1120px;margin:auto;padding:24px;border-top:1px solid var(--gray-100);font-size:14px;color:var(--gray-600)}
+footer details{margin:0 0 16px}footer summary{font-size:14px}footer details p{margin-top:8px}
+.offline .online-only{display:none!important}
+@media(max-width:700px){nav{padding:12px 16px}.navlinks{gap:16px}main{padding:24px 16px 48px}h1{font-size:26px}.two{grid-template-columns:1fr;gap:32px}.step{padding:24px 0 32px}footer{padding:24px 16px}}
+@media print{header,footer,.notice,.actions,#settings,.about,section.step:first-of-type{display:none!important}main{max-width:none;padding:0}.step{border:0;padding:0}#out{display:block!important}table{font-size:10pt}th,td{padding:4px 8px}}
+</style><body><header><nav><a class="brand online-only" href="../index.html"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20434%20120%22%20width%3D%22434%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%231f7a66%22%2F%3E%3Cpath%20d%3D%22M8%2064%20L112%2064%22%20stroke%3D%22%23122e29%22%2F%3E%3Cpath%20d%3D%22M22%2078%20L98%2078%20M36%2091%20L84%2091%20M50%20104%20L70%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28140%2018%29%20scale%280.46%29%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cap1%22%3E%3Crect%20x%3D%22-20%22%20y%3D%220%22%20width%3D%22658%22%20height%3D%22100%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23cap1%29%22%3E%3Cpath%20d%3D%22M-4%20110%20L38%200%20L80%20110%20M13%2066%20L63%2066%20M94%20110%20L136%200%20L178%20110%20M111%2066%20L161%2066%20M235%20-10%20L268%20100%20L298%200%20L328%20100%20L361%20-10%20M370%20110%20L412%200%20L454%20110%20M387%2066%20L437%2066%20M463%20-10%20L504%20100%20L545%20-10%20M618%200%20H566%20V100%20H618%20M566%2050%20H612%22%20fill%3D%22none%22%20stroke%3D%22%23122e29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22miter%22%20stroke-miterlimit%3D%2220%22%20stroke-linecap%3D%22butt%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="AA WAVE" width="122" height="34"><span class="brand-sub">TOOLS</span></a><span class="brand offline-only" hidden><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20434%20120%22%20width%3D%22434%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%231f7a66%22%2F%3E%3Cpath%20d%3D%22M8%2064%20L112%2064%22%20stroke%3D%22%23122e29%22%2F%3E%3Cpath%20d%3D%22M22%2078%20L98%2078%20M36%2091%20L84%2091%20M50%20104%20L70%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28140%2018%29%20scale%280.46%29%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cap1%22%3E%3Crect%20x%3D%22-20%22%20y%3D%220%22%20width%3D%22658%22%20height%3D%22100%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23cap1%29%22%3E%3Cpath%20d%3D%22M-4%20110%20L38%200%20L80%20110%20M13%2066%20L63%2066%20M94%20110%20L136%200%20L178%20110%20M111%2066%20L161%2066%20M235%20-10%20L268%20100%20L298%200%20L328%20100%20L361%20-10%20M370%20110%20L412%200%20L454%20110%20M387%2066%20L437%2066%20M463%20-10%20L504%20100%20L545%20-10%20M618%200%20H566%20V100%20H618%20M566%2050%20H612%22%20fill%3D%22none%22%20stroke%3D%22%23122e29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22miter%22%20stroke-miterlimit%3D%2220%22%20stroke-linecap%3D%22butt%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="AA WAVE" width="122" height="34"><span class="brand-sub">TOOLS</span></span><div class="navlinks"><a class="online-only" href="../index.html">ツール一覧</a><a href="./tokuchou-teishutsu.html" download="tokuchou-teishutsu.html">HTMLをダウンロード</a><a class="online-only" href="../terms.html">利用上の注意</a><a href="https://tools.aawave.co.jp/feedback.html?tool=tokuchou-teishutsu" target="_blank" rel="noopener">改善のご要望</a></div></nav></header><main><h1>給与支払報告書の提出漏れ確認</h1><p class="lead">前年度の特別徴収義務者と今年度に受け付けた総括表を指定番号で照合し、未提出の事業所を色分けします。</p><p class="notice"><strong>試用・参考用です。機密情報・個人情報は入力しないでください。</strong>端末内で照合し、送信も保存もしません。「個人番号」を含む列は読み込みません。</p>
+<section class="step"><h2><span class="no">1</span>一覧を読み込む</h2>
+<div class="two">
+<div class="side"><h3>前年度の特別徴収義務者</h3><p class="small">指定番号・法人番号・名称・所在地の列がある一覧</p><div class="pick"><label class="file">ファイルを選ぶ<input type="file" id="fileA" accept=".csv,.tsv,.txt,.xlsx"></label></div><details><summary>表を貼り付ける</summary><textarea id="pasteA" aria-label="前年度の特別徴収義務者を貼り付ける"></textarea><button type="button" id="pasteAGo">読み込む</button></details><div id="infoA" class="info" aria-live="polite"></div></div>
+<div class="side"><h3>今年度の総括表の受付一覧</h3><p class="small">eLTAXと紙の受付をまとめた一覧</p><div class="pick"><label class="file">ファイルを選ぶ<input type="file" id="fileB" accept=".csv,.tsv,.txt,.xlsx"></label></div><details><summary>表を貼り付ける</summary><textarea id="pasteB" aria-label="今年度の総括表の受付一覧を貼り付ける"></textarea><button type="button" id="pasteBGo">読み込む</button></details><div id="infoB" class="info" aria-live="polite"></div></div>
+</div>
+<div class="actions"><button type="button" id="sample" class="primary">見本データで試す</button><span class="small">CSV・xlsxを読めます。見本は架空のデータです。</span></div>
+</section>
+<section class="step" id="settings" hidden><h2><span class="no">2</span>照合の設定</h2>
+<div class="two">
+<div><h3>照合する列（前年度）</h3><div class="row"><label>列<select id="key1A"></select></label><label>組み合わせ<select id="key2A"></select></label></div></div>
+<div><h3>照合する列（今年度）</h3><div class="row"><label>列<select id="key1B"></select></label><label>組み合わせ<select id="key2B"></select></label></div></div>
+</div>
+<h3>指定番号で合わない行を照合する列</h3><div class="row"><label>前年度<select id="altA"></select></label><label>今年度<select id="altB"></select></label></div>
+<h3>比べる列</h3><div id="cmpCols" class="cks"></div>
+<div class="row"><label>数値の許容差<input type="number" id="tol" value="0" min="0" step="any"></label></div>
+
+</section>
+<section class="step" id="out" hidden><h2><span class="no">3</span>結果</h2><div id="summary" class="summary"></div><div id="totals" class="scroll"></div><div class="actions"><button type="button" id="csv" class="primary">CSVで書き出す</button><button type="button" id="print">印刷</button></div><div class="scroll"><table id="result"></table></div></section>
+<section class="step about"><h2>照合の決まり</h2><ul><li>提出期限は1月31日です（<a href="https://laws.e-gov.go.jp/law/325AC0000000226" target="_blank" rel="noopener">地方税法</a>第317条の6第1項）。</li><li>未提出には、廃業した事業所や給与の支払がなくなった事業所も含みます。</li></ul></section>
+</main><footer><details><summary>利用上の注意・免責事項</summary><p>このツールは、技術の活用例を試すための参考用ツールです。機密情報、個人情報、業務上公開できない情報は入力しないでください。結果の正確性・完全性・最新性や、特定業務への適合性は保証しません。正式な資料の作成や判断に使う場合は、原資料と照合してください。</p><p>利用者の端末・ブラウザ・拡張機能・保存ファイルの管理は利用者自身で行ってください。ダウンロードして使う場合も、所属組織の情報管理ルールに従ってください。法令上責任を制限できない場合を除き、本ツールの利用によって生じた損害について、提供者は責任を負いません。</p><p><a href="https://tools.aawave.co.jp/terms.html" target="_blank" rel="noopener">利用上の注意・免責事項の全文（terms.html）</a></p></details><span>© 2026 AA WAVE合同会社</span></footer><script>if(location.protocol==='file:'){document.documentElement.classList.add('offline');document.querySelector('.offline-only').hidden=false;}</script>
+<script>
+window.SABUN_CONFIG={
+  fileName:'給与支払報告書の提出漏れ確認',
+  keyLabel:'指定番号',sideA:'前年度',sideB:'今年度',
+  key1:['指定番号'],key2:[],alt:['法人番号'],
+  compare:['名称','所在地'],
+  show:['提出日','受給者総人員'],
+  altNote:function(col,k,a,b){return '指定番号が違うため'+col+'で照合しました（前年度 '+(a||'空欄')+'、今年度 '+(b||'空欄')+'）。';},
+  cats:[
+    {id:'onlyA',label:'未提出（前年度は特別徴収）',tone:'ng'},
+    {id:'onlyB',label:'今年度だけ提出',tone:'add'},
+    {id:'changed',label:'指定番号・名称・所在地などが違う',tone:'chg'},
+    {id:'emptyA',label:'指定番号が空の行（前年度）',tone:'info',optional:true},
+    {id:'emptyB',label:'指定番号が空の行（今年度）',tone:'info',optional:true},
+    {id:'same',label:'提出済み',tone:'same',hidden:true}
+  ],
+  sampleNameA:'前年度の特別徴収義務者',sampleNameB:'今年度に受け付けた総括表',
+  sampleA:'指定番号,法人番号,給与支払者の氏名又は名称,同上の所在地,特別徴収対象者\n'+
+    '00012345,9999999999901,株式会社見本商事,見本町一丁目1番1号,12\n'+
+    '00012346,9999999999902,有限会社試作工業,見本町二丁目3番4号,5\n'+
+    '00012347,9999999999903,見本建設株式会社,試作村大字見本100番地,28\n'+
+    '00012348,,見本食堂,見本町三丁目5番6号,2\n'+
+    '00012349,9999999999905,社会福祉法人見本会,試作村大字試作200番地,41\n'+
+    '00012350,9999999999906,株式会社試作物流,見本町四丁目7番8号,9\n',
+  sampleB:'指定番号,法人番号,給与支払者の氏名又は名称,同上の所在地,受給者総人員,特別徴収対象者,普通徴収対象者（退職者）,普通徴収対象者（退職者を除く）,提出日\n'+
+    '00012345,9999999999901,株式会社見本商事,見本町一丁目1番1号,13,12,1,0,2027/01/15\n'+
+    '00012347,9999999999903,見本建設株式会社,見本町五丁目9番10号,30,27,2,1,2027/01/22\n'+
+    '00012349,9999999999905,社会福祉法人見本会,試作村大字試作200番地,44,40,3,1,2027/01/28\n'+
+    '00099001,9999999999906,株式会社試作物流,見本町四丁目7番8号,10,9,1,0,2027/01/30\n'+
+    '00012360,9999999999910,合同会社見本デザイン,見本町六丁目2番3号,3,3,0,0,2027/01/26\n'
+};
+/* 2つの一覧を照合する共通部分。設定は window.SABUN_CONFIG（ツールごとのファイル） */
+(function(){
+'use strict';
+var C=window.SABUN_CONFIG;
+var $=function(id){return document.getElementById(id);};
+var data={A:null,B:null};
+var result=null;
+var filter={};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+// ---- 読込み：CSV・TSV ----
+function decode(buf){
+  var u=new Uint8Array(buf);
+  if(u[0]===0xEF&&u[1]===0xBB&&u[2]===0xBF)return new TextDecoder('utf-8').decode(u.subarray(3));
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(u);}catch(e){return new TextDecoder('shift_jis').decode(u);}
+}
+function parseDelimited(text){
+  text=text.replace(/\r\n?/g,'\n');
+  var first=text.split('\n',1)[0];
+  var d=(first.split('\t').length>first.split(',').length)?'\t':',';
+  var rows=[],row=[],f='',q=false;
+  for(var i=0;i<text.length;i++){
+    var c=text[i];
+    if(q){
+      if(c==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}
+      else f+=c;
+    }else if(c==='"'&&f===''){q=true;}
+    else if(c===d){row.push(f);f='';}
+    else if(c==='\n'){row.push(f);rows.push(row);row=[];f='';}
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row);}
+  return rows.filter(function(r){return r.some(function(v){return String(v).trim()!=='';});});
+}
+
+// ---- 読込み：XLSX（最初のシートだけ。外部の部品を使わずブラウザの機能で展開する） ----
+async function inflate(bytes){
+  var s=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+async function unzip(buf){
+  var dv=new DataView(buf),u=new Uint8Array(buf),e=-1;
+  for(var i=u.length-22;i>=Math.max(0,u.length-65558);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break;}}
+  if(e<0)throw new Error('xlsxとして読めません');
+  var n=dv.getUint16(e+10,true),p=dv.getUint32(e+16,true),files={},td=new TextDecoder();
+  for(var k=0;k<n;k++){
+    var method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    var name=td.decode(u.subarray(p+46,p+46+nl));
+    files[name]={method:method,size:cs,off:lo};
+    p+=46+nl+xl+cl;
+  }
+  return {get:async function(name){
+    var f=files[name];if(!f)return null;
+    var start=f.off+30+dv.getUint16(f.off+26,true)+dv.getUint16(f.off+28,true);
+    var raw=u.subarray(start,start+f.size);
+    var out=f.method===0?raw:await inflate(raw);
+    return td.decode(out);
+  }};
+}
+function xml(s){return new DOMParser().parseFromString(s,'application/xml');}
+function byTag(node,tag){return Array.prototype.slice.call(node.getElementsByTagNameNS('*',tag));}
+function colIndex(ref){var m=/^[A-Z]+/.exec(ref||'');if(!m)return -1;var n=0;for(var i=0;i<m[0].length;i++)n=n*26+m[0].charCodeAt(i)-64;return n-1;}
+function serialToDate(v){var d=new Date(Math.round((v-25569)*86400000));return d.toISOString().slice(0,10);}
+async function parseXlsx(buf){
+  var z=await unzip(buf);
+  var wb=xml(await z.get('xl/workbook.xml')),sheet=byTag(wb,'sheet')[0];
+  var rid=sheet.getAttribute('r:id')||sheet.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+  var rels=xml(await z.get('xl/_rels/workbook.xml.rels')),target='worksheets/sheet1.xml';
+  byTag(rels,'Relationship').forEach(function(r){if(r.getAttribute('Id')===rid)target=r.getAttribute('Target');});
+  target=target.replace(/^\/?xl\//,'').replace(/^\//,'');
+  var ss=[],sst=await z.get('xl/sharedStrings.xml');
+  if(sst)byTag(xml(sst),'si').forEach(function(si){ss.push(byTag(si,'t').map(function(t){return t.textContent;}).join(''));});
+  var dateStyles={},st=await z.get('xl/styles.xml');
+  if(st){
+    var sd=xml(st),custom={};
+    byTag(sd,'numFmt').forEach(function(f){custom[f.getAttribute('numFmtId')]=f.getAttribute('formatCode')||'';});
+    var xfs=byTag(sd,'cellXfs')[0];
+    if(xfs)Array.prototype.slice.call(xfs.children).forEach(function(x,i){
+      var id=+x.getAttribute('numFmtId');
+      var code=custom[id];
+      if((id>=14&&id<=22)||(id>=27&&id<=36)||(id>=45&&id<=47)||(id>=50&&id<=58)||(code&&/[yd]/i.test(code.replace(/\[[^\]]*\]|"[^"]*"/g,''))))dateStyles[i]=true;
+    });
+  }
+  var sh=xml(await z.get('xl/'+target)),rows=[];
+  byTag(sh,'row').forEach(function(r){
+    var row=[];
+    byTag(r,'c').forEach(function(c){
+      var i=colIndex(c.getAttribute('r'));if(i<0)i=row.length;
+      var t=c.getAttribute('t'),v=byTag(c,'v')[0],val='';
+      if(t==='s')val=ss[+(v&&v.textContent)]||'';
+      else if(t==='inlineStr')val=byTag(c,'t').map(function(x){return x.textContent;}).join('');
+      else if(v){val=v.textContent;if(t!=='str'&&t!=='b'&&t!=='e'&&dateStyles[+c.getAttribute('s')]&&!isNaN(+val))val=serialToDate(+val);}
+      while(row.length<i)row.push('');
+      row[i]=val;
+    });
+    rows.push(row);
+  });
+  return rows.filter(function(r){return r.some(function(v){return String(v).trim()!=='';});});
+}
+
+// ---- 表にする ----
+var BLOCK=/個人番号|マイナンバー/;
+function toTable(rows,src){
+  if(!rows.length)throw new Error('データがありません');
+  var head=rows[0].map(function(h){return String(h).trim();});
+  var drop=[],cols=[];
+  head.forEach(function(h,i){if(BLOCK.test(h))drop.push(h);else if(h)cols.push({name:h,i:i});});
+  var body=rows.slice(1).map(function(r){var o={};cols.forEach(function(c){o[c.name]=String(r[c.i]==null?'':r[c.i]).trim();});return o;});
+  return {cols:cols.map(function(c){return c.name;}),rows:body,dropped:drop,src:src};
+}
+async function readFile(file){
+  var buf=await file.arrayBuffer();
+  var u=new Uint8Array(buf);
+  if(u[0]===0x50&&u[1]===0x4B){
+    if(typeof DecompressionStream==='undefined')throw new Error('このブラウザではxlsxを読めません。CSVで保存して読み込んでください');
+    return toTable(await parseXlsx(buf),file.name);
+  }
+  return toTable(parseDelimited(decode(buf)),file.name);
+}
+
+// ---- そろえる ----
+function norm(v){
+  v=String(v==null?'':v).normalize('NFKC').replace(/\s+/g,'');
+  if(C.keyNorm)v=C.keyNorm(v);
+  return v;
+}
+function num(v){
+  var s=String(v==null?'':v).normalize('NFKC').replace(/[,\s円人㎡]/g,'');
+  if(s===''||!/^[-+]?\d*\.?\d+$/.test(s))return null;
+  return parseFloat(s);
+}
+function same(a,b,tol){
+  var x=num(a),y=num(b);
+  if(x!==null&&y!==null)return Math.abs(x-y)<=tol+1e-9;
+  return String(a||'').normalize('NFKC').replace(/\s+/g,'')===String(b||'').normalize('NFKC').replace(/\s+/g,'');
+}
+
+// ---- 画面：読込み欄 ----
+function showLoaded(side){
+  var d=data[side],el=$('info'+side);
+  if(!d){el.innerHTML='';return;}
+  var h='<b>'+esc(d.src)+'</b>（'+d.rows.length+'行）';
+  if(d.dropped.length)h+='<div class="warn">「'+d.dropped.map(esc).join('」「')+'」の列は読み込んでいません。</div>';
+  el.innerHTML=h;
+}
+function pickDefault(cols,cands){
+  for(var i=0;i<cands.length;i++){
+    for(var j=0;j<cols.length;j++)if(cols[j]===cands[i])return cols[j];
+  }
+  for(i=0;i<cands.length;i++){
+    for(j=0;j<cols.length;j++)if(cols[j].indexOf(cands[i])>=0)return cols[j];
+  }
+  return '';
+}
+function fillSelect(sel,cols,def,blank){
+  var cur=sel.value;
+  sel.innerHTML=(blank?'<option value="">（使わない）</option>':'')+cols.map(function(c){return '<option>'+esc(c)+'</option>';}).join('');
+  sel.value=cols.indexOf(cur)>=0?cur:(def||(blank?'':cols[0]||''));
+}
+function buildSettings(){
+  var box=$('settings');
+  if(!data.A||!data.B){box.hidden=true;return;}
+  box.hidden=false;
+  ['A','B'].forEach(function(s){
+    fillSelect($('key1'+s),data[s].cols,pickDefault(data[s].cols,C.key1),false);
+    fillSelect($('key2'+s),data[s].cols,pickDefault(data[s].cols,C.key2||[]),true);
+    if($('alt'+s))fillSelect($('alt'+s),data[s].cols,pickDefault(data[s].cols,C.alt||[]),true);
+  });
+  var common=data.A.cols.filter(function(c){return data.B.cols.indexOf(c)>=0;});
+  var prev={};Array.prototype.forEach.call(document.querySelectorAll('#cmpCols input'),function(i){prev[i.value]=i.checked;});
+  $('cmpCols').innerHTML=common.length?common.map(function(c){
+    var on=(c in prev)?prev[c]:C.compare.some(function(k){return c.indexOf(k)>=0;});
+    return '<label class="ck"><input type="checkbox" value="'+esc(c)+'"'+(on?' checked':'')+'>'+esc(c)+'</label>';
+  }).join(''):'<span class="small">両方にある列名がありません。列名をそろえると比べられます。</span>';
+  if(C.extraSettings)C.extraSettings(data,fillSelect,pickDefault);
+}
+
+// ---- 比べる ----
+function keyOf(row,side){
+  var k1=$('key1'+side).value,k2=$('key2'+side).value;
+  var v=norm(row[k1]);
+  if(k2)v=norm(row[k2])+'｜'+v;
+  return v;
+}
+function run(){
+  if(!data.A||!data.B)return;
+  var cmp=Array.prototype.filter.call(document.querySelectorAll('#cmpCols input'),function(i){return i.checked;}).map(function(i){return i.value;});
+  var tol=Math.max(0,parseFloat($('tol').value)||0);
+  var mapA={},mapB={},dupA={},dupB={},out=[];
+  data.A.rows.forEach(function(r){var k=keyOf(r,'A');if(!k)return;if(mapA[k])dupA[k]=true;else mapA[k]=r;});
+  data.B.rows.forEach(function(r){var k=keyOf(r,'B');if(!k)return;if(mapB[k])dupB[k]=true;else mapB[k]=r;});
+  data.A.rows.forEach(function(r){if(!keyOf(r,'A'))out.push({cat:'emptyA',key:'',a:r,b:null,diff:[]});});
+  data.B.rows.forEach(function(r){if(!keyOf(r,'B'))out.push({cat:'emptyB',key:'',a:null,b:r,diff:[]});});
+  Object.keys(mapA).forEach(function(k){
+    var a=mapA[k],b=mapB[k];
+    if(!b){out.push({cat:'onlyA',key:k,a:a,b:null,diff:[]});return;}
+    var diff=cmp.filter(function(c){return !same(a[c],b[c],tol);});
+    out.push({cat:diff.length?'changed':'same',key:k,a:a,b:b,diff:diff});
+  });
+  Object.keys(mapB).forEach(function(k){if(!mapA[k])out.push({cat:'onlyB',key:k,a:null,b:mapB[k],diff:[]});});
+  // 照合列で合わなかった行を、もう1つの列でも照合する
+  if($('altA')&&$('altA').value&&$('altB').value){
+    var ca=$('altA').value,cb=$('altB').value,alt={};
+    out.forEach(function(r){if(r.cat==='onlyB'){var v=norm(r.b[cb]);if(v&&!alt[v])alt[v]=r;}});
+    out.forEach(function(r){
+      if(r.cat!=='onlyA')return;
+      var v=norm(r.a[ca]),m=v&&alt[v];
+      if(!m||m.used)return;
+      m.used=true;r.b=m.b;r.paired=true;
+      r.diff=cmp.filter(function(c){return !same(r.a[c],r.b[c],tol);});
+      r.cat='changed';
+      r.note=C.altNote(ca,$('key1A').value,r.a[$('key1A').value],r.b[$('key1B').value]);
+    });
+    out=out.filter(function(r){return !r.used;});
+  }
+  out.forEach(function(r){if(dupA[r.key]||dupB[r.key])r.dup=true;});
+  if(C.classify)out.forEach(function(r){C.classify(r,data);});
+  var order={};C.cats.forEach(function(c,i){order[c.id]=i;});
+  out.sort(function(x,y){return (order[x.cat]-order[y.cat])||x.key.localeCompare(y.key,'ja',{numeric:true});});
+  result={rows:out,cmp:cmp};
+  render();
+}
+function catOf(id){for(var i=0;i<C.cats.length;i++)if(C.cats[i].id===id)return C.cats[i];return {id:id,label:id,tone:'info'};}
+function shownCols(){
+  var cols=[];
+  (C.show||[]).forEach(function(n){
+    var a=data.A&&pickDefault(data.A.cols,[n]),b=data.B&&pickDefault(data.B.cols,[n]);
+    var c=a||b;if(c&&cols.indexOf(c)<0&&result.cmp.indexOf(c)<0)cols.push(c);
+  });
+  return cols;
+}
+function keyLabel(r){
+  var src=r.a||r.b,side=r.a?'A':'B';
+  var k1=$('key1'+side).value,k2=$('key2'+side).value;
+  return (k2&&src[k2]?src[k2]+' ':'')+(src[k1]||'');
+}
+function tableRows(){
+  var cols=shownCols();
+  return result.rows.filter(function(r){return filter[r.cat]!==false;}).map(function(r){
+    var src=r.a||r.b,cat=catOf(r.cat);
+    return {r:r,cat:cat,key:keyLabel(r),show:cols.map(function(c){return (r.b&&r.b[c])||(r.a&&r.a[c])||'';}),
+      cmp:result.cmp.map(function(c){return {a:r.a?r.a[c]:'',b:r.b?r.b[c]:'',hit:r.diff.indexOf(c)>=0};}),note:(r.note||'')+(r.dup?'照合列の値が重複しています。最初の行だけで比べています。':'')};
+  });
+}
+function render(){
+  var counts={};C.cats.forEach(function(c){counts[c.id]=0;});
+  result.rows.forEach(function(r){counts[r.cat]=(counts[r.cat]||0)+1;});
+  $('summary').innerHTML=C.cats.filter(function(c){return counts[c.id]||!c.optional;}).map(function(c){
+    var on=filter[c.id]!==false;
+    return '<label class="ck t-'+c.tone+'"><input type="checkbox" data-cat="'+c.id+'"'+(on?' checked':'')+'><span class="mark"></span>'+esc(c.label)+' <b>'+(counts[c.id]||0)+'</b></label>';
+  }).join('');
+  if(C.totals)$('totals').innerHTML=C.totals(data,result,num,esc);
+  var cols=shownCols(),rows=tableRows();
+  var h='<thead><tr><th>判定</th><th>'+esc(C.keyLabel)+'</th>'+cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+
+    result.cmp.map(function(c){return '<th>'+esc(c)+'<span class="sub">'+esc(C.sideA)+' → '+esc(C.sideB)+'</span></th>';}).join('')+'<th>メモ</th></tr></thead><tbody>';
+  if(!rows.length)h+='<tr><td colspan="'+(3+cols.length+result.cmp.length)+'" class="small">表示する行はありません。</td></tr>';
+  rows.forEach(function(x){
+    h+='<tr class="t-'+x.cat.tone+'"><td class="cat"><span class="mark"></span>'+esc(x.cat.label)+'</td><td class="k">'+esc(x.key)+'</td>'+x.show.map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+
+      x.cmp.map(function(v){
+        if(!x.r.a||!x.r.b)return '<td>'+esc(x.r.a?v.a:v.b)+'</td>';
+        return v.hit?'<td class="hit">'+esc(v.a||'（空欄）')+' → <b>'+esc(v.b||'（空欄）')+'</b></td>':'<td>'+esc(v.b)+'</td>';
+      }).join('')+'<td class="memo">'+esc(x.note)+'</td></tr>';
+  });
+  $('result').innerHTML=h+'</tbody>';
+  $('out').hidden=false;
+}
+function csvCell(v){v=String(v==null?'':v);return /[",\n\r]/.test(v)||/^[=+\-@]/.test(v)?'"'+(/^[=+\-@]/.test(v)?"'":'')+v.replace(/"/g,'""')+'"':v;}
+function exportCsv(){
+  var cols=shownCols(),rows=tableRows();
+  var head=['判定',C.keyLabel].concat(cols);
+  result.cmp.forEach(function(c){head.push(c+'（'+C.sideA+'）',c+'（'+C.sideB+'）');});
+  head.push('メモ');
+  var lines=[head.map(csvCell).join(',')];
+  rows.forEach(function(x){
+    var l=[x.cat.label,x.key].concat(x.show);
+    x.cmp.forEach(function(v){l.push(v.a,v.b);});
+    l.push(x.note);
+    lines.push(l.map(csvCell).join(','));
+  });
+  var blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  var d=new Date();a.download=C.fileName+'_'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.csv';
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},2000);
+}
+
+// ---- 操作 ----
+function setStatus(side,msg,err){var el=$('info'+side);el.innerHTML='<span class="'+(err?'error':'')+'">'+esc(msg)+'</span>';}
+async function load(side,getter){
+  try{data[side]=await getter();showLoaded(side);}catch(e){data[side]=null;setStatus(side,'読み込めませんでした：'+e.message,true);}
+  buildSettings();if(data.A&&data.B)run();else $('out').hidden=true;
+}
+['A','B'].forEach(function(s){
+  $('file'+s).addEventListener('change',function(e){var f=e.target.files[0];if(f)load(s,function(){return readFile(f);});e.target.value='';});
+  $('paste'+s+'Go').addEventListener('click',function(){var t=$('paste'+s).value;if(!t.trim())return;load(s,function(){return Promise.resolve(toTable(parseDelimited(t),'貼り付けたデータ'));});});
+});
+$('sample').addEventListener('click',function(){
+  data.A=toTable(parseDelimited(typeof C.sampleA==='function'?C.sampleA():C.sampleA),'見本：'+C.sampleNameA);
+  data.B=toTable(parseDelimited(typeof C.sampleB==='function'?C.sampleB():C.sampleB),'見本：'+C.sampleNameB);
+  showLoaded('A');showLoaded('B');buildSettings();run();
+});
+$('settings').addEventListener('change',run);
+$('settings').addEventListener('input',function(e){if(e.target.type==='number')run();});
+$('summary').addEventListener('change',function(e){var id=e.target.getAttribute('data-cat');if(!id)return;filter[id]=e.target.checked;render();});
+$('csv').addEventListener('click',exportCsv);
+$('print').addEventListener('click',function(){window.print();});
+C.cats.forEach(function(c){if(c.hidden)filter[c.id]=false;});
+})();
+</script>
+</body></html>

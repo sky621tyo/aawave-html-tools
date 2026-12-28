@@ -1,0 +1,174 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src data: blob: https://*.google-analytics.com https://*.googletagmanager.com; font-src data:; connect-src https://tools.aawave.co.jp/api/feedback https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com; base-uri 'none'; form-action 'none'"><script src="/assets/js/analytics.js" defer></script><script src="/assets/js/feedback-box.js" defer></script><title>復命書作成ツール｜AA WAVE</title><meta name="description" content="国の機関の出張復命書に多い記書きの形で、用務・出張期間・用務先・概要を整理。和暦表示、決裁欄付きで、Word用ファイルや印刷・PDF保存に使えます。"><meta property="og:type" content="website"><meta property="og:site_name" content="AA WAVE ツール集"><meta property="og:title" content="復命書作成ツール｜AA WAVE"><meta property="og:description" content="国の機関の出張復命書に多い記書きの形で、用務・出張期間・用務先・概要を整理。和暦表示、決裁欄付きで、Word用ファイルや印刷・PDF保存に使えます。"><meta property="og:url" content="https://tools.aawave.co.jp/tools/fukumei.html"><meta property="og:image" content="https://tools.aawave.co.jp/assets/images/ogp/fukumei.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#122e29"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2222%22%20fill%3D%22%23122e29%22%2F%3E%3Cg%20transform%3D%22translate%2815%2010%29%20scale%280.75%29%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%2213%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M22%2084%20L98%2084%20M44%20104%20L76%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"><style>
+:root{--ink:#122e29;--muted:#4f5e5a;--line:#d8e4e0;--bg:#f4f7f6;--accent:#7dafa2;color-scheme:light}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}a{color:#1f7a66;text-underline-offset:4px}button,input,textarea,select{font:inherit}button,.button{border:1px solid #b5c9c3;border-radius:4px;padding:9px 17px;background:white;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}button:hover,.button:hover{background:#e8f0ed}button.primary,.button.primary{background:var(--ink);border-color:var(--ink);color:white}button:disabled{opacity:.45;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1f7a66;outline-offset:3px}header{background:white;border-bottom:1px solid var(--line)}nav{max-width:1180px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{color:var(--ink);font:800 23px/1.5 Arial,sans-serif;text-decoration:none}.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}main{max-width:1180px;padding:30px 24px 50px;margin:auto}h1{font-size:30px;line-height:1.45;margin:0 0 12px}h2{font-size:21px;margin:0 0 16px}h3{font-size:18px}p{margin:0 0 16px}.lead{color:var(--muted)}.notice{background:#eef4f2;border:1px solid #c9dad4;border-left:4px solid #1f7a66;padding:12px 17px;font-size:14px;margin:22px 0}.notice p:last-child{margin:0}.panel{background:white;border:1px solid var(--line);border-radius:5px;padding:25px;margin:22px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.two>*{min-width:0}label{display:block;font-weight:600;margin-bottom:7px}input[type=text],input[type=date],input[type=month],textarea,select{max-width:100%;border:1px solid #9fb3ad;border-radius:4px;background:white;color:var(--ink);padding:9px 11px}textarea{width:100%;min-height:220px;resize:vertical;line-height:1.7}input[type=checkbox]{width:18px;height:18px;vertical-align:middle}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}.check{font-size:14px;font-weight:400;margin:0;display:flex;align-items:center;gap:8px}.small{font-size:14px;color:var(--muted)}.status{font-size:14px;min-height:25px;color:#1f6b55}.error{color:#9a3b20}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;table-layout:fixed;background:white}th,td{border:1px solid var(--line);padding:13px;vertical-align:top;text-align:left;overflow-wrap:anywhere}th{background:#eaf1ee;font-weight:600}footer{max-width:1180px;margin:auto;padding:20px 24px 35px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer details{margin-bottom:16px}summary{cursor:pointer;font-weight:600}details p{margin-top:12px}code{overflow-wrap:anywhere}.offline .online-only{display:none!important}[hidden]{display:none!important}@media(max-width:700px){nav{padding:14px 18px}.navlinks{gap:12px}main{padding:24px 16px 35px}h1{font-size:25px}.two{grid-template-columns:1fr;gap:16px}.panel{padding:18px}.notice{padding:11px 13px}th,td{padding:9px}.actions{gap:9px}button,.button{padding:9px 13px}footer{padding-inline:16px}}@media print{header,footer,.notice,.actions,.no-print{display:none!important}body{background:white}main{max-width:none;padding:0}.panel{padding:0;border:0}th,td{border:1px solid #888}.scroll{overflow:visible}}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}.form h2{font-size:18px;margin:26px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}.form h2:first-child{margin-top:0}.form .row{margin-bottom:16px}.form .two{margin-bottom:16px}.form input[type=text],.form select{width:100%}.form input[type=date]{width:100%}.form textarea{min-height:200px}.form textarea.short{min-height:90px}.preview-wrap{position:sticky;top:12px}.preview-label{margin:22px 0 8px}
+.doc{background:white;border:1px solid var(--line);border-radius:3px;padding:44px 42px;color:#111;font:15px/1.9 "Yu Mincho","YuMincho","Hiragino Mincho ProN","MS Mincho",serif;min-height:600px;overflow-wrap:anywhere}.doc p{margin:0}.doc .r{text-align:right}.doc .c{text-align:center}.doc .title{font-size:22px;font-weight:700;text-align:center;letter-spacing:.35em;margin:26px 0 22px}.doc .stamps{display:flex;justify-content:flex-end;margin-bottom:22px}.doc .stamps table{width:auto;table-layout:auto;border-collapse:collapse}.doc .stamps th,.doc .stamps td{border:1px solid #333;background:white;padding:2px 6px;text-align:center;font-weight:400;font-size:12px;min-width:62px}.doc .stamps td{height:58px}.doc .to{margin:18px 0 6px}.doc .from{margin-bottom:6px}.doc .ki{margin:18px 0 14px}.doc .item{display:grid;grid-template-columns:8.5em 1fr;margin:0 0 10px}.doc .item .k{white-space:nowrap}.doc .block{margin:0 0 14px}.doc .body{white-space:pre-wrap;padding-left:1.5em;margin-top:2px}.doc .end{margin-top:22px}.doc .empty{color:#9aa6b1}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.preview-wrap{position:static}}@media(max-width:700px){.doc{padding:26px 18px;font-size:14px}.doc .item{grid-template-columns:1fr}.doc .item .k{font-weight:700}}
+@media print{@page{size:A4 portrait;margin:20mm 18mm}main>h1,main>.lead{display:none}.layout{display:block}.preview-wrap{position:static}.doc{border:0;padding:0;min-height:0;font-size:10.5pt}.doc .title{font-size:16pt}.doc .empty{color:transparent}.doc .stamps th,.doc .stamps td{border-color:#000}}
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}.brand img{display:block;height:34px;width:auto}.brand-sub{font:500 13px/1 "Jost","Noto Sans JP",sans-serif;letter-spacing:.18em;color:#1f7a66;border-left:1px solid #d8e4e0;padding-left:12px}header{border-bottom:1px solid #d8e4e0}button.primary,.button.primary{background:#122e29;border-color:#122e29}button.primary:hover,.button.primary:hover{background:#1f7a66;border-color:#1f7a66;color:#fff}h1,h2,h3{color:#122e29}@media(max-width:700px){.brand-sub{font-size:12px;padding-left:10px}}</style><style id="dads">/* DADS（デジタル庁デザインシステム）の寸法と色に合わせる上書き。キーカラーはAA WAVEの緑 */
+:root{--ink:#1a1a1a;--muted:#666;--line:#e6e6e6;--bg:#fff;--accent:#1f7a66;
+  --key:#1f7a66;--key-hover:#16614f;--key-active:#122e29;--key-50:#eef6f3;
+  --gray-100:#e6e6e6;--gray-420:#949494;--gray-536:#767676;--gray-600:#666;--gray-800:#333;--gray-900:#1a1a1a;
+  --focus:#ffd43d}
+body{background:#fff;color:var(--gray-800);line-height:1.7;letter-spacing:.02em}
+a{color:var(--key);text-underline-offset:3px}a:hover{color:var(--key-active);text-decoration-thickness:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:4px solid #000;outline-offset:2px;box-shadow:0 0 0 2px var(--focus);border-radius:4px}
+header{background:#fff;border-bottom:1px solid var(--gray-100)}
+.brand{color:var(--key-active)}.brand-sub{color:var(--key);border-left-color:var(--gray-100)}
+main{padding-top:40px}
+h1{font-size:32px;line-height:1.5;font-weight:700;color:var(--gray-900);letter-spacing:.01em;margin:0 0 8px}
+h2{font-size:20px;line-height:1.5;font-weight:700;color:var(--gray-900)}
+h3{font-size:16px;line-height:1.5;font-weight:700;color:var(--gray-900)}
+.lead{color:var(--gray-800);font-size:17px}
+.notice{background:none;border:0;padding:0;font-size:14px;color:var(--gray-600);margin:0 0 40px}
+.notice strong,.notice b{color:var(--gray-800)}
+.panel{background:none;border:0;border-top:1px solid var(--gray-420);border-radius:0;padding:32px 0 40px;margin:0;box-shadow:none}
+button,.button{font-weight:700;font-size:16px;line-height:1;letter-spacing:.02em;min-height:48px;padding:8px 16px;border-radius:8px;border:1px solid currentcolor;background:#fff;color:var(--key);text-underline-offset:3px}
+button:hover,.button:hover{background:var(--key-50);color:var(--key-hover);text-decoration:underline}
+button.primary,.button.primary{border:4px double transparent;background:var(--key);color:#fff}
+button.primary:hover,.button.primary:hover{background:var(--key-hover);border-color:transparent;color:#fff}
+button.primary:active,.button.primary:active{background:var(--key-active)}
+button:disabled,button:disabled:hover{opacity:1;background:#fff;color:#b3b3b3;border-color:#b3b3b3;text-decoration:none;cursor:not-allowed}
+button.primary:disabled{background:#b3b3b3;color:#fff}
+label{font-weight:700;color:var(--gray-800)}
+input[type=text],input[type=date],input[type=month],input[type=number],input[type=search],input[type=email],input[type=url],input[type=time],textarea,select{border:1px solid var(--gray-600);border-radius:8px;background:#fff;color:var(--gray-900);font-size:16px;padding:8px 12px;min-height:40px}
+textarea{padding:12px 16px}
+input:hover,textarea:hover,select:hover{border-color:#000}
+input[type=checkbox],input[type=radio]{accent-color:var(--key);width:20px;height:20px}
+.small{color:var(--gray-600)}
+.status{color:#197a4b}.error{color:#ce0000}
+table{background:#fff}
+th,td{border:0;border-bottom:1px solid var(--gray-420);padding:12px 16px}
+thead th,th{background:var(--gray-100);color:var(--gray-900);font-weight:700}
+tbody th{background:none}
+summary{color:var(--key);font-weight:400;text-decoration:underline;text-underline-offset:3px;width:fit-content}
+footer{border-top:1px solid var(--gray-100);color:var(--gray-600)}
+footer summary{font-size:14px}
+code{background:#f2f2f2;border-radius:4px;padding:0 4px}
+.group{border-bottom:1px solid var(--gray-420);font-size:20px}
+.shot{border-color:var(--gray-100);border-radius:8px;overflow:hidden}
+.tool h3{font-size:20px}.tool h3 a{color:var(--gray-900)}.tool .note{color:var(--gray-600)}
+@media(max-width:700px){main{padding-top:24px}h1{font-size:26px}.panel{padding:24px 0 32px}button,.button{padding:8px 16px}th,td{padding:8px 12px}}
+@media print{.panel{border:0;padding:0}th,td{border:1px solid #888}thead th{background:#eee}}.doc{border-color:#949494;box-shadow:none}</style></head><body><header><nav><a class="brand online-only" href="../index.html"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20434%20120%22%20width%3D%22434%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%231f7a66%22%2F%3E%3Cpath%20d%3D%22M8%2064%20L112%2064%22%20stroke%3D%22%23122e29%22%2F%3E%3Cpath%20d%3D%22M22%2078%20L98%2078%20M36%2091%20L84%2091%20M50%20104%20L70%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28140%2018%29%20scale%280.46%29%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cap1%22%3E%3Crect%20x%3D%22-20%22%20y%3D%220%22%20width%3D%22658%22%20height%3D%22100%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23cap1%29%22%3E%3Cpath%20d%3D%22M-4%20110%20L38%200%20L80%20110%20M13%2066%20L63%2066%20M94%20110%20L136%200%20L178%20110%20M111%2066%20L161%2066%20M235%20-10%20L268%20100%20L298%200%20L328%20100%20L361%20-10%20M370%20110%20L412%200%20L454%20110%20M387%2066%20L437%2066%20M463%20-10%20L504%20100%20L545%20-10%20M618%200%20H566%20V100%20H618%20M566%2050%20H612%22%20fill%3D%22none%22%20stroke%3D%22%23122e29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22miter%22%20stroke-miterlimit%3D%2220%22%20stroke-linecap%3D%22butt%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="AA WAVE" width="122" height="34"><span class="brand-sub">TOOLS</span></a><span class="brand offline-only" hidden><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20434%20120%22%20width%3D%22434%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%225%22%3E%3Cpath%20d%3D%22M14%2064%20L37%2018%20L60%2064%20L83%2018%20L106%2064%22%20stroke%3D%22%231f7a66%22%2F%3E%3Cpath%20d%3D%22M8%2064%20L112%2064%22%20stroke%3D%22%23122e29%22%2F%3E%3Cpath%20d%3D%22M22%2078%20L98%2078%20M36%2091%20L84%2091%20M50%20104%20L70%20104%22%20stroke%3D%22%237dafa2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28140%2018%29%20scale%280.46%29%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cap1%22%3E%3Crect%20x%3D%22-20%22%20y%3D%220%22%20width%3D%22658%22%20height%3D%22100%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23cap1%29%22%3E%3Cpath%20d%3D%22M-4%20110%20L38%200%20L80%20110%20M13%2066%20L63%2066%20M94%20110%20L136%200%20L178%20110%20M111%2066%20L161%2066%20M235%20-10%20L268%20100%20L298%200%20L328%20100%20L361%20-10%20M370%20110%20L412%200%20L454%20110%20M387%2066%20L437%2066%20M463%20-10%20L504%20100%20L545%20-10%20M618%200%20H566%20V100%20H618%20M566%2050%20H612%22%20fill%3D%22none%22%20stroke%3D%22%23122e29%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22miter%22%20stroke-miterlimit%3D%2220%22%20stroke-linecap%3D%22butt%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="AA WAVE" width="122" height="34"><span class="brand-sub">TOOLS</span></span><div class="navlinks"><a class="online-only" href="../index.html">ツール一覧</a><a href="./fukumei.html" download="fukumei.html">HTMLをダウンロード</a><a class="online-only" href="../terms.html">利用上の注意</a><a href="https://tools.aawave.co.jp/feedback.html?tool=fukumei" target="_blank" rel="noopener">改善のご要望</a></div></nav></header><main><h1>復命書作成ツール</h1><p class="lead">国の機関の出張復命書に多い「記書き」の形で、用務・出張期間・用務先・概要・所感を整理します。日付は和暦で表示し、Word用ファイルや印刷・PDF保存に使えます。</p><div class="notice"><p><strong>試用・参考用です。機密情報・個人情報は入力しないでください。</strong><br>入力を外部サーバーへ送信する機能はありません。ブラウザ内への保存は、チェックを入れた場合だけ有効になります。所属機関に定めの様式がある場合は、そちらに従ってください。</p></div>
+
+<div class="actions no-print"><button class="primary" type="button" onclick="window.print()">印刷・PDF保存</button><button type="button" onclick="exportToWord()">Word用に保存（.doc）</button><button type="button" onclick="clearData()">入力と保存データを消去</button></div><div class="no-print"><label class="check"><input id="remember" type="checkbox">このブラウザに入力を保存する</label><p class="small">初期状態では保存しません。チェックを外すと保存済みデータも消去します。共有端末では保存を有効にしないでください。</p><p id="save-status" class="status" role="status" aria-live="polite">この画面を閉じると入力は消えます。</p></div>
+
+<div class="layout">
+<form class="panel form no-print" id="form" onsubmit="return false" aria-label="復命書の入力">
+<h2>1. 様式</h2>
+<div class="two">
+<div><label for="f-kind">種類</label><select id="f-kind"><option value="出張復命書">出張復命書</option><option value="研修受講復命書">研修受講復命書</option><option value="会議出席復命書">会議出席復命書</option></select></div>
+<div><label for="f-date">提出日</label><input type="date" id="f-date"></div>
+</div>
+<div class="row"><label class="check"><input type="checkbox" id="f-stamp" checked>決裁欄を付ける</label></div>
+<div class="row" id="stamp-row"><label for="f-stamps">決裁欄の役職（読点「、」で区切る。左から順に並びます）</label><input type="text" id="f-stamps" value="課長、課長補佐、係長"></div>
+
+<h2>2. 宛先・復命者</h2>
+<div class="two">
+<div><label for="f-to">宛先</label><input type="text" id="f-to" placeholder="例：○○局○○課長"></div>
+<div><label for="f-hon">敬称</label><select id="f-hon"><option>殿</option><option>様</option><option value="">なし</option></select></div>
+</div>
+<div class="two">
+<div><label for="f-dept">復命者の所属</label><input type="text" id="f-dept" placeholder="例：○○局○○課"></div>
+<div><label for="f-name">官職・氏名</label><input type="text" id="f-name" placeholder="例：係長 ○○ ○○"></div>
+</div>
+
+<h2>3. 記</h2>
+<div class="row"><label for="f-subject">用務</label><input type="text" id="f-subject" placeholder="例：○○に関する現地調査"></div>
+<div class="two">
+<div><label for="f-from">出張期間（開始）</label><input type="date" id="f-from"></div>
+<div><label for="f-to-date">出張期間（終了）</label><input type="date" id="f-to-date"></div>
+</div>
+<p class="small" id="days-note"></p>
+<div class="row"><label for="f-place">用務先</label><input type="text" id="f-place" placeholder="例：○○県○○市（○○市役所）"></div>
+<div class="row"><label for="f-with">同行者（任意）</label><input type="text" id="f-with" placeholder="例：課長補佐 ○○ ○○"></div>
+<div class="row"><label for="f-summary">用務の概要</label><textarea id="f-summary" placeholder="日ごとの行程、面会者、聴取・確認した内容など"></textarea></div>
+<div class="row"><label for="f-view">所感・今後の対応（任意）</label><textarea id="f-view" class="short" placeholder="気づいた点、課内で共有すべき事項、今後の予定など"></textarea></div>
+<div class="row"><label for="f-att">添付資料（任意）</label><textarea id="f-att" class="short" placeholder="1行に1つ。例：先方説明資料"></textarea></div>
+</form>
+
+<section class="preview-wrap" aria-label="印刷イメージ"><p class="small no-print preview-label">印刷イメージ（A4縦）</p><div id="doc" class="doc"></div></section>
+</div>
+</main><footer><details><summary>利用上の注意・免責事項</summary><p>このツールは、技術の活用例を試すための参考用ツールです。機密情報、個人情報、業務上公開できない情報は入力しないでください。結果の正確性・完全性・最新性や、特定業務への適合性は保証しません。正式な資料の作成や判断に使う場合は、原資料と照合してください。</p><p>利用者の端末・ブラウザ・拡張機能・保存ファイルの管理は利用者自身で行ってください。ダウンロードして使う場合も、所属組織の情報管理ルールに従ってください。法令上責任を制限できない場合を除き、本ツールの利用によって生じた損害について、提供者は責任を負いません。</p></details><span>© 2026 AA WAVE合同会社</span></footer><script>if(location.protocol==='file:'){document.documentElement.classList.add('offline');document.querySelector('.offline-only').hidden=false;}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function saveFile(data,type,name){const u=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
+
+const STORAGE_KEY='aawave_fukumei_optin_v1';
+const fields=['f-kind','f-date','f-stamp','f-stamps','f-to','f-hon','f-dept','f-name','f-subject','f-from','f-to-date','f-place','f-with','f-summary','f-view','f-att'];
+const TEXT_FIELDS=['f-to','f-dept','f-name','f-subject','f-place','f-with','f-summary','f-view','f-att','f-stamps'];
+const KIND={
+  '出張復命書':{lead:'下記のとおり出張したので、復命します。',period:'出張期間',place:'用務先'},
+  '研修受講復命書':{lead:'下記のとおり研修を受講したので、復命します。',period:'研修期間',place:'研修場所'},
+  '会議出席復命書':{lead:'下記のとおり会議に出席したので、復命します。',period:'出席日',place:'開催場所'}
+};
+const WEEK='日月火水木金土';
+
+function val(id){const el=$(id);return el.type==='checkbox'?el.checked:el.value;}
+function parseDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return null;const [y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return dt.getMonth()===m-1?dt:null;}
+function wareki(dt){const y=dt.getFullYear(),m=dt.getMonth()+1,d=dt.getDate();const n=y*10000+m*100+d;let era,ey;if(n>=20190501){era='令和';ey=y-2018;}else if(n>=19890108){era='平成';ey=y-1988;}else{return y+'年'+m+'月'+d+'日';}return era+(ey===1?'元':ey)+'年'+m+'月'+d+'日';}
+function withWeek(dt){return wareki(dt)+'（'+WEEK[dt.getDay()]+'）';}
+function periodText(){const a=parseDate(val('f-from')),b=parseDate(val('f-to-date'));if(!a&&!b)return '';if(a&&!b)return withWeek(a);if(!a&&b)return withWeek(b);if(b<a)return null;const days=Math.round((b-a)/86400000)+1;if(days===1)return withWeek(a)+(val('f-kind')==='出張復命書'?'（日帰り）':'');return withWeek(a)+'から'+withWeek(b)+'まで（'+days+'日間）';}
+
+function buildDoc(forWord){
+  const k=KIND[val('f-kind')]||KIND['出張復命書'];
+  const blank=forWord?'':'<span class="empty">（未入力）</span>';
+  const line=v=>v.trim()?esc(v.trim()):blank;
+  const para=v=>v.trim()?esc(v.replace(/\s+$/,'')):blank;
+  const date=parseDate(val('f-date'));
+  let h='';
+  if(val('f-stamp')){
+    const roles=val('f-stamps').split(/[、,，]/).map(s=>s.trim()).filter(Boolean).slice(0,8);
+    if(roles.length){
+      const cell=forWord?' style="border:1px solid #000;text-align:center;font-size:9pt;padding:1pt 4pt;width:52pt"':'';
+      const box=forWord?' style="border:1px solid #000;height:44pt;width:52pt"':'';
+      h+='<div class="stamps"'+(forWord?' align="right"':'')+'><table'+(forWord?' align="right" style="border-collapse:collapse"':'')+'><tr>'+roles.map(r=>'<th'+cell+'>'+esc(r)+'</th>').join('')+'</tr><tr>'+roles.map(()=>'<td'+box+'>&nbsp;</td>').join('')+'</tr></table></div>';
+      if(forWord)h+='<br clear="all">';
+    }
+  }
+  const R=forWord?' align="right"':'';
+  h+='<p class="r"'+R+'>'+(date?esc(wareki(date)):blank)+'</p>';
+  const hon=val('f-hon');
+  h+='<p class="to">'+(val('f-to').trim()?esc(val('f-to').trim())+(hon?'　'+esc(hon):''):blank)+'</p>';
+  h+='<p class="r from"'+R+'>'+line(val('f-dept'))+'<br>'+line(val('f-name'))+'</p>';
+  h+='<p class="title"'+(forWord?' align="center" style="font-size:16pt;font-weight:bold;letter-spacing:6pt"':'')+'>'+esc(val('f-kind'))+'</p>';
+  h+='<p>　'+esc(k.lead)+'</p>';
+  h+='<p class="c ki"'+(forWord?' align="center"':'')+'>記</p>';
+  const items=[];const pt=periodText();
+  items.push(['用務',line(val('f-subject')),false]);
+  items.push([k.period,pt===null?'<span class="empty">（終了日が開始日より前です）</span>':(pt?esc(pt):blank),false]);
+  items.push([k.place,line(val('f-place')),false]);
+  if(val('f-with').trim())items.push(['同行者',esc(val('f-with').trim()),false]);
+  items.push(['用務の概要',para(val('f-summary')),true]);
+  if(val('f-view').trim())items.push(['所感・今後の対応',para(val('f-view')),true]);
+  const att=val('f-att').split('\n').map(s=>s.trim()).filter(Boolean);
+  if(att.length)items.push(['添付資料',att.length===1?esc(att[0]):att.map((a,i)=>'('+(i+1)+') '+esc(a)).join('\n'),true]);
+  items.forEach(([label,body,isBlock],i)=>{
+    const n=String(i+1);
+    if(forWord){h+=isBlock?'<p style="margin-top:8pt">'+n+'　'+esc(label)+'</p><p style="margin-left:18pt">'+body.replace(/\n/g,'<br>')+'</p>':'<p style="margin-top:8pt">'+n+'　'+esc(label)+'　　'+body+'</p>';return;}
+    h+=isBlock?'<div class="block"><p>'+n+'　'+esc(label)+'</p><p class="body">'+body+'</p></div>':'<div class="item"><span class="k">'+n+'　'+esc(label)+'</span><span>'+body+'</span></div>';
+  });
+  h+='<p class="r end"'+R+'>以上</p>';
+  return h;
+}
+
+function render(){
+  $('doc').innerHTML=buildDoc(false);
+  $('stamp-row').hidden=!val('f-stamp');
+  const pt=periodText();
+  $('days-note').textContent=pt===null?'終了日が開始日より前になっています。':(pt?'表示：'+pt:'');
+  $('days-note').classList.toggle('error',pt===null);
+}
+function syncAndSave(){render();if(!$('remember').checked){$('save-status').textContent='保存は無効です。この画面を閉じると入力は消えます。';return;}try{const data={};for(const id of fields)data[id]=val(id);localStorage.setItem(STORAGE_KEY,JSON.stringify(data));$('save-status').textContent='このブラウザ内に保存しました。';}catch{$('save-status').textContent='保存できません。ブラウザの保存制限を確認し、必要な内容はWord用に保存してください。';}}
+function setToday(){const d=new Date();$('f-date').value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+function clearData(){if(!confirm('現在の入力と、このツールでブラウザに保存したデータを消去しますか？'))return;$('form').reset();setToday();$('remember').checked=false;try{localStorage.removeItem(STORAGE_KEY);}catch{}render();$('save-status').textContent='入力を消去しました。保存は無効です。';}
+function exportToWord(){render();const name=(val('f-subject').trim()||val('f-kind')).replace(/[\\/:*?"<>|]/g,'_').slice(0,80);const content='<html><head><meta charset="utf-8"><style>body{font-family:"ＭＳ 明朝","Yu Mincho",serif;font-size:10.5pt;line-height:1.7}p{margin:0}</style></head><body>'+buildDoc(true)+'</body></html>';saveFile('﻿'+content,'application/msword;charset=utf-8',name+'.doc');}
+
+setToday();
+try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const data=JSON.parse(raw);for(const id of fields){const el=$(id);if(el.type==='checkbox'){if(typeof data[id]==='boolean')el.checked=data[id];}else if(typeof data[id]==='string')el.value=data[id];}$('remember').checked=true;}}catch{$('save-status').textContent='ブラウザ内の保存データを読み込めませんでした。';}
+for(const id of fields){$(id).addEventListener('input',syncAndSave);$(id).addEventListener('change',syncAndSave);}
+$('remember').onchange=()=>{if(!$('remember').checked){try{localStorage.removeItem(STORAGE_KEY);}catch{$('save-status').textContent='保存データを消去できませんでした。ブラウザのサイトデータ設定を確認してください。';return;}}syncAndSave();};
+window.addEventListener('beforeprint',render);syncAndSave();
+
+(()=>{const ctx=document.modelContext;if(!ctx?.registerTool)return;const lifecycle=new AbortController();window.addEventListener("pagehide",()=>lifecycle.abort(),{once:true});try{Promise.resolve(ctx.registerTool({name:"update_fukumei_fields",description:"指定した復命書の欄を更新します。画面でブラウザ内保存が有効なら保存します。外部送信・ファイル出力は行いません。",inputSchema:{"type":"object","properties":{"values":{"type":"object","additionalProperties":{"type":"string","maxLength":40000}}},"required":["values"],"additionalProperties":false},annotations:{readOnlyHint:false,untrustedContentHint:true},execute(input){if(!input||typeof input!=="object")throw Error("入力が不正です");if(!input.values||typeof input.values!=='object'||Array.isArray(input.values)||Object.entries(input.values).some(([k,v])=>!TEXT_FIELDS.includes(k)||typeof v!=='string'||v.length>40000))throw Error('宛先・所属・官職氏名・用務・用務先・同行者・概要・所感・添付資料・決裁欄の文字列のみ指定できます');Object.entries(input.values).forEach(([k,v])=>$(k).value=v);syncAndSave();return {updated:Object.keys(input.values),saved:$('remember').checked,status:$('save-status').textContent};}},{signal:lifecycle.signal})).catch(()=>{});}catch{}})();
+</script></body></html>
